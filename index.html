@@ -86,12 +86,12 @@ button[data-fast-tap]:active:not(:disabled),button[data-fast-tap].tap-pressed:no
 .player-fields .harvest,.actions button{z-index:2}
 #hand .card,.plant-flight{pointer-events:none}
 
-/* Beans Lab: compact side-by-side opponent gardens; no change to player fields. */
+/* Beans Lab: compact opponent scoreboard, without changing player field styles. */
 #opponentsTitle{display:none}
-.opponents{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;flex-shrink:0}
+.opponents{grid-template-columns:minmax(0,1fr);gap:3px;flex-shrink:0}
 .opponents .opponent-player{
-  height:50px;min-height:0;padding:4px 6px;overflow:hidden;
-  border:1px solid #93aa82;border-radius:10px;
+  height:25px;min-height:0;padding:2px 7px;overflow:hidden;
+  border:1px solid #93aa82;border-radius:15px;
   background:linear-gradient(180deg,#37543b,#203b2a 55%,#192f23);
   box-shadow:0 2px 4px #091a11aa,inset 0 0 0 1px #ced5a520;
   transition:border-color .18s ease,box-shadow .18s ease;
@@ -103,26 +103,26 @@ button[data-fast-tap]:active:not(:disabled),button[data-fast-tap].tap-pressed:no
 }
 .opponents .opponent-inner{
   height:100%;min-height:0;min-width:0;padding:0;border:0;border-radius:0;background:none;
-  display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) 18px;gap:3px 4px;align-items:center;
+  display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2.65fr) minmax(35px,.38fr);gap:5px;align-items:center;
 }
 .opponents .opponent-name{
-  grid-column:1;grid-row:1;min-width:0;margin:0;padding-left:1px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+  min-width:0;margin:0;padding-left:1px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
   font:bold clamp(11px,3.2vw,15px)/1 Georgia,serif;color:#f7e9c4;text-shadow:0 1px 2px #132417;
 }
-.opponents .fields{grid-column:1/-1;grid-row:2;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+.opponents .fields{min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
 .opponents .opponent-field{
-  min-height:0;height:18px;min-width:0;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  min-height:0;height:17px;min-width:0;overflow:hidden;display:flex;align-items:center;justify-content:center;
   padding:0 2px;border:1px solid #a88b54;border-radius:6px;
   background:linear-gradient(#816043,#513728);box-shadow:inset 0 1px 2px #d7b58430;
 }
 .opponents .opponent-field-content{
   display:block;width:100%;min-height:0;overflow:hidden;text-align:center;
-  font:bold clamp(8px,2.45vw,11px)/1 Georgia,serif;white-space:nowrap;text-overflow:ellipsis;
+  font:bold clamp(9px,2.6vw,12px)/1 Georgia,serif;white-space:nowrap;text-overflow:ellipsis;
 }
 .opponents .opponent-field-content span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.opponents .opponent-field-content .empty{font:italic bold clamp(8px,2.45vw,11px)/1 Georgia,serif;color:#d6c2a0}
+.opponents .opponent-field-content .empty{font:italic bold clamp(9px,2.6vw,12px)/1 Georgia,serif;color:#d6c2a0}
 .opponents .score{
-  grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:flex-end;gap:3px;min-width:0;
+  display:flex;align-items:center;justify-content:flex-end;gap:3px;min-width:0;
   font:bold clamp(11px,3vw,15px)/1 Georgia,serif;font-variant-numeric:tabular-nums;color:#ffe09a;
 }
 .opponents .score .coin{width:14px;height:14px;font-size:9px;flex-shrink:0}
@@ -133,18 +133,16 @@ button[data-fast-tap]:active:not(:disabled),button[data-fast-tap].tap-pressed:no
 @keyframes opponentHarvestFlash{0%{background-color:#edbd66;box-shadow:inset 0 0 8px #ffe7a2;filter:brightness(1.5)}100%{background-color:transparent;filter:none}}
 @keyframes opponentCoinPop{0%{transform:scale(.85);color:#fff4c1}40%{transform:scale(1.18);filter:brightness(1.35)}100%{transform:scale(1);filter:none}}
 @media(max-height:700px){
-  .opponents{gap:3px}
-  .opponents .opponent-player{height:42px;padding:3px 5px}
-  .opponents .opponent-inner{grid-template-rows:minmax(0,1fr) 15px;gap:2px 3px}
+  .opponents{gap:2px}
+  .opponents .opponent-player{height:21px;padding:1px 5px}
+  .opponents .opponent-inner{gap:4px}
   .opponents .opponent-field{height:15px}
   .opponents .score .coin{width:12px;height:12px;font-size:8px}
 }
 @media(max-width:340px){
-  .opponents .opponent-inner{column-gap:3px}
-  .opponents .opponent-player{padding-left:4px;padding-right:4px}
-  .opponents .fields{gap:2px}
-  .opponents .opponent-field{padding:0 1px}
-  .opponents .opponent-field-content,.opponents .opponent-field-content .empty{font-size:8px}
+  .opponents .opponent-inner{grid-template-columns:minmax(0,.85fr) minmax(0,2.7fr) 32px;gap:3px}
+  .opponents .opponent-player{padding-left:5px;padding-right:5px}
+  .opponents .fields{gap:3px}
 }
 @media(prefers-reduced-motion:reduce){
   .opponents .opponent-player{transition:none}
@@ -170,30 +168,6 @@ button[data-fast-tap]:active:not(:disabled),button[data-fast-tap].tap-pressed:no
 .bean-art.art-ready>img{opacity:1}
 .player-field-art .bean-art>img{object-fit:fill}
 .trade-card>.bean-art{aspect-ratio:.72;height:auto;border:1px solid #dbb975;border-radius:7px}
-
-/* iOS/WebKit hand sizing: make the grid rows and card boxes definite.
-   Absolute artwork must not participate in intrinsic grid sizing. */
-#hand{
-  --hand-card-height:clamp(48px,calc((min(100vw,600px) - 48px) / 3.6),154px);
-  grid-template-rows:var(--hand-card-height);
-  grid-auto-rows:var(--hand-card-height);
-  min-height:var(--hand-card-height);
-  align-items:stretch;
-}
-#hand .card{
-  display:block;width:100%;height:var(--hand-card-height);
-  min-width:0;min-height:var(--hand-card-height);max-height:none;
-  aspect-ratio:auto;
-}
-#hand .card>.bean-art,#tradeCards .card>.bean-art{
-  position:absolute;inset:0;width:100%;height:100%;
-}
-#hand:empty::before{width:100%;height:var(--hand-card-height);max-height:none;aspect-ratio:auto}
-@media(max-height:700px){
-  #hand{--hand-card-height:clamp(48px,calc((min(100vw,600px) - 48px) / 3.6),90px)}
-}
-#tradeCards .card{display:block;width:54px;height:75px;min-height:75px;max-height:none;aspect-ratio:auto}
-.trade-card>.bean-art{width:100%;height:0;padding-top:138.8889%;aspect-ratio:auto}
 </style></head><body><canvas id=woodlandCanvas></canvas><div id=splashScreen class=splash-screen><div class=splash-content><h1 class=splash-title>BEANS</h1><p class=splash-subtitle>A little game of beans</p><div class="player-count-picker" role="group" aria-label="Total players"><div class="player-count-label">SELECT PLAYER COUNT</div><div class="player-count-options"><button id=choose3 class=player-count-option aria-pressed=true onclick="selectPlayerCount(3)">3 PLAYERS<small>2 opponents</small></button><button id=choose5 class=player-count-option aria-pressed=false onclick="selectPlayerCount(5)">5 PLAYERS<small>4 opponents</small></button></div></div><button class="gold splash-play" onclick=startBeans()>PLAY</button><div id=saveVersion style="font-size:11px;margin-top:8px">Autosave v2</div><p class=splash-credit>Made by Oruninn, Quip, Yuki, and Jelly</p></div></div><header><button class="gold icon-button rules-button" onclick=openRules()>📖</button><button class="gold icon-button new-game-button" aria-label="New game" title="New game" onclick=openNewGamePrompt()>💾</button><div class="wood logo"><div class=logo-inner><h1>BEANS</h1><div class=subtitle>THE WOODLAND HARVEST</div></div></div><button id=soundToggle class="icon-button sound-toggle" onclick=toggleSound()>🔊</button><button class="gold icon-button" aria-label="Multiplayer" title="Multiplayer" onclick=openMultiplayer()>👥</button></header><div class=section-title id=opponentsTitle>COMPUTER OPPONENTS</div><div class=opponents aria-label="Opponent gardens"><div class="wood opponent-player" data-seat="alex"><div class=opponent-inner><h2 class=opponent-name id=opponentNameAlex>Alex</h2><div class=fields><div class=opponent-field><div id=alexField1 class=opponent-field-content aria-label="Field 1"></div></div><div class=opponent-field><div id=alexField2 class=opponent-field-content aria-label="Field 2"></div></div></div><div class=score aria-label="Coins"><span class=coin aria-hidden=true>B</span><span id=alexCoins>0</span></div></div></div><div class="wood opponent-player" data-seat="jamie"><div class=opponent-inner><h2 class=opponent-name id=opponentNameJamie>Jamie</h2><div class=fields><div class=opponent-field><div id=jamieField1 class=opponent-field-content aria-label="Field 1"></div></div><div class=opponent-field><div id=jamieField2 class=opponent-field-content aria-label="Field 2"></div></div></div><div class=score aria-label="Coins"><span class=coin aria-hidden=true>B</span><span id=jamieCoins>0</span></div></div></div><div class="wood opponent-player" data-seat="robin" hidden><div class=opponent-inner><h2 class=opponent-name id=opponentNameRobin>Robin</h2><div class=fields><div class=opponent-field><div id=robinField1 class=opponent-field-content aria-label="Field 1"></div></div><div class=opponent-field><div id=robinField2 class=opponent-field-content aria-label="Field 2"></div></div></div><div class=score aria-label="Coins"><span class=coin aria-hidden=true>B</span><span id=robinCoins>0</span></div></div></div><div class="wood opponent-player" data-seat="morgan" hidden><div class=opponent-inner><h2 class=opponent-name id=opponentNameMorgan>Morgan</h2><div class=fields><div class=opponent-field><div id=morganField1 class=opponent-field-content aria-label="Field 1"></div></div><div class=opponent-field><div id=morganField2 class=opponent-field-content aria-label="Field 2"></div></div></div><div class=score aria-label="Coins"><span class=coin aria-hidden=true>B</span><span id=morganCoins>0</span></div></div></div></div><div id=turnBanner class=turn-banner>✦ YOUR TURN ✦</div><div class="wood player-header"><div class=player-header-inner><div><div id=playerNameLabel>YOUR PLAYING AREA</div><h2>Your Garden</h2></div><div class=score><span class=coin>B</span><span id=coins>0</span></div></div></div><div class=player-fields><div><div class=field><div class=field-title id=fieldTitle1>Field 1</div><div class=field-content id=field1></div></div><button id=harvest0 class="gold harvest" type=button data-fast-tap>Harvest</button></div><div><div class=field><div class=field-title id=fieldTitle2>Field 2</div><div class=field-content id=field2></div></div><button id=harvest1 class="gold harvest" type=button data-fast-tap>Harvest</button></div></div><div class=status-row><div id=status class=status>A beautiful day to grow some beans.</div><div class=cat-area><canvas id=catCanvas></canvas><div class=cat-name>Kohaku</div></div></div><div class="wood hand-section"><div class=hand-inner><div class=hand-heading><span id=handTitle>YOUR HAND</span><span id=handCount>0 CARDS</span></div><div class=hand id=hand></div><div class=actions><button id=plantButton type=button data-fast-tap>🌱 PLANT BEAN</button><button id=tradeButton class=blue type=button data-fast-tap>⇄ TRADE BEANS</button><button id=endTurnButton class=gold type=button data-fast-tap disabled>✓ END TURN</button></div></div></div><div id=nameOverlay class=overlay><div class=window><h2>Welcome to Beans</h2><p style=text-align:center>What would you like your player name to be?</p><input id=playerNameInput type=text maxlength=20 placeholder="Enter your name"><button id=startGameButton onclick=submitPlayerName() disabled>Start Game 🌱</button><button class=blue onclick=openInstallInstructions()>How to Install Beans</button><div class=credits style="display:block;text-align:center;margin-top:18px;font-size:10px;color:#91a898;">Made by Oruninn, Quip, Yuki, and Jelly</div></div></div><div id=tradeOverlay class=overlay hidden><div class=window><h2>Make a Trade</h2><p id=mpTradeNote hidden>Trades with human players require their approval.</p><label>Choose an opponent:</label><select id=tradeOpponent><option value=alex>Alex</option><option value=jamie>Jamie</option><option value=robin>Robin</option><option value=morgan>Morgan</option></select><label>Tap a bean to offer:</label><div class=hand id=tradeCards style=margin-top:6px></div><div class=trade-row style="margin:8px 0"><div class=trade-card id=tradePreview style=max-width:56px></div></div><div class=trade-actions><button type=button data-fast-tap data-tap-action="makeTrade">Offer Trade</button><button class=red type=button data-fast-tap data-tap-action="closeTradePanel">Cancel</button></div></div></div><div id=computerTradeOverlay class=overlay hidden><div class=window><h2>Trade Offer</h2><p id=computerTradeMessage></p><div class=trade-row id=computerTradeRow></div><div class=trade-actions><button type=button data-fast-tap data-tap-action="acceptComputerTrade">Accept</button><button class=red type=button data-fast-tap data-tap-action="declineComputerTrade">Decline</button></div></div></div><div id=installOverlay class=overlay hidden><div class=window><h2>Install Beans</h2><div role="note" style="border:1px solid #e4c480;border-radius:8px;padding:9px;background:#79501f;color:#fff1cf"><strong>⚠️ Frequent Updates</strong><p style="margin:5px 0 0;color:#fff1cf">Beans is updated frequently! If your installed version is out of date, you may need to remove Beans from your home screen and reinstall it from the original website to get the latest version.</p></div><h3>iPhone / iPad</h3><ol><li>Open Beans in Safari.</li><li>Tap the Share button.</li><li>Choose Add to Home Screen.</li><li>Tap Add.</li></ol><h3>Android</h3><ol><li>Open Beans in Chrome.</li><li>Tap the three-dot menu.</li><li>Select Install App or Add to Home Screen.</li><li>Confirm the installation.</li></ol><button onclick=closeInstallInstructions()>Got It!</button></div></div><div id=guideOverlay class=overlay hidden><div class=window><h2>Beans Guide</h2><p style="text-align:center">What would you like to learn?</p><button class=blue onclick=openMultiplayerGuide()>👥 Multiplayer</button><p style="text-align:center;margin:5px 0 12px">How to connect and play with friends</p><button class=gold onclick=openGameRules()>📖 Game Rules</button><p style="text-align:center;margin:5px 0 12px">Learn how to play Beans</p><button class=red onclick=closeGuide()>Close</button></div></div><div id=multiplayerGuideOverlay class=overlay hidden><div class=window><h2>Multiplayer Guide 👥</h2><button class=red onclick=openRules()>← Back to Guide</button><h3>How to play with friends</h3><p>Everyone needs an internet connection and the same version of Beans.</p><ol><li>Choose 3 or 5 players on the start menu, tap Play, and enter your name.</li><li>The host taps the 👥 button, selects 3 or 5 players, then taps Create Room.</li><li>Copy the private room code and share it with your friends.</li><li>Each friend opens Beans, taps the 👥 button, enters the room code and selects Join Room.</li><li>Once at least one friend joins, the host taps Start Online Game.</li></ol><h3>Multiplayer Player Count</h3><p>The player count selected in the multiplayer window determines the maximum number of players in the room you create, including yourself.</p><ul><li><strong>3 Players:</strong> You and up to two friends.</li><li><strong>5 Players:</strong> You and up to four friends.</li></ul><p>Empty seats are filled by computer opponents. When joining a room, the host's selected player count applies.</p><h3>While playing online</h3><p>Players take turns on their own devices. Human players must accept or decline trade offers. Empty seats are controlled by the computer.</p><h3>Leaving a room</h3><p>Tap the 👥 button and choose Leave Room / Return to Solo. If a player disconnects during a game, leave the room and create or join a new one to play again.</p><button onclick=openRules()>← Back to Guide</button><button class=red onclick=closeGuide()>Return to Game</button></div></div><div id=rulesOverlay class=overlay hidden><div class=window><h2>Beans Rules</h2><button class=red onclick=openRules()>← Back to Guide</button><h3>1. Objective</h3><p>Be the first player to earn 30 coins by planting and harvesting beans.</p><h3>2. Starting the Game</h3><p>You and your opponents each begin with five cards, two empty bean fields and zero coins. Choose three or five total players on the start menu.</p><h3>3. Planting</h3><ul><li>You must plant the first card in your hand.</li><li>Only matching bean types may share a field.</li><li>If neither field can accept your bean, harvest a field first.</li><li>After planting the first card, you may plant the next card in your hand, trade, harvest, or end your turn.</li><li>Plant at most two cards per turn. You always have exactly two fields; harvest if neither can accept a bean.</li><li>Tap End Turn after planting one bean if you want to skip the second. Planting the second bean automatically ends your turn.</li></ul><h3>4. Trading</h3><ul><li>One successful player-initiated trade per turn.</li><li>Opponents can only return beans that match your planted fields.</li><li>The returned bean must differ from the offered bean.</li><li>Opponents always accept eligible beans matching their fields or pairs in their hands.</li><li>Rejected trades do not count against you.</li><li>Computer opponents only offer a blocked first bean if it matches one of your planted fields and you have a bean that fits one of theirs.</li></ul><h3>5. Harvesting</h3><p>Harvest a field to earn coins based on the number of beans planted. A single bean earns zero coins. Harvesting does not end your turn.</p><h3>6. Scoring</h3><table class=rules-table><tr><th>Bean</th><th>1 Coin</th><th>2 Coins</th><th>3 Coins</th><th>4 Coins</th></tr><tr><td>Coffee</td><td>4</td><td>7</td><td>10</td><td>12</td></tr><tr><td>Wax</td><td>4</td><td>6</td><td>9</td><td>11</td></tr><tr><td>Blue</td><td>4</td><td>6</td><td>8</td><td>10</td></tr><tr><td>Chili</td><td>3</td><td>6</td><td>8</td><td>9</td></tr><tr><td>Stink</td><td>3</td><td>5</td><td>7</td><td>8</td></tr><tr><td>Green</td><td>3</td><td>5</td><td>6</td><td>7</td></tr><tr><td>Soy</td><td>2</td><td>4</td><td>6</td><td>7</td></tr><tr><td>Black-eyed</td><td>2</td><td>4</td><td>5</td><td>6</td></tr><tr><td>Red</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><td>Garden</td><td>—</td><td>2</td><td>3</td><td>—</td></tr><tr><td>Cocoa</td><td>—</td><td>2</td><td>3</td><td>4</td></tr></table><h3>7. Computer Opponents</h3><p>Computer opponents plant their first bean if it fits a matching or empty field. If it cannot be planted, they may offer it to a player whose planted field matches it in exchange for a bean that fits their own field. If no trade is made, they harvest their smaller field only when they have another copy of the blocked bean in hand. Otherwise they end their turn and keep their hand. They may plant a second bean if it fits an existing or empty field.</p><h3>8. Drawing</h3><p>After all opponents finish their turns, draw back to five cards (if available). Discarded beans are reshuffled when needed.</p><h3>9. Winning</h3><p>The first player to reach 30 coins immediately wins.</p><button onclick=openRules()>← Back to Guide</button><button class=red onclick=closeGuide()>Return to Game</button></div></div><div id=multiplayerOverlay class=overlay hidden><div class=window><h2>Multiplayer 👥</h2><p style="text-align:center"><span id=mpCapacity>Play with up to two friends.</span> Empty seats use AI. The host sets player count. Starting a room replaces your current game.</p><div class=mp-player-picker role=group aria-label="Multiplayer player count"><button id=mpChoose3 aria-pressed=true onclick=mpSelectCount(3)>3 PLAYERS</button><button id=mpChoose5 aria-pressed=false onclick=mpSelectCount(5)>5 PLAYERS</button></div><label for=mpCode>Room code (to join)</label><input id=mpCode maxlength=12 placeholder="Enter room code" autocomplete=off autocapitalize=characters><button id=mpCreate class=gold onclick=mpOpen(true)>Create Room</button><button id=mpJoin class=blue onclick=mpOpen(false)>Join Room</button><button id=mpCopy hidden onclick=mpCopy()>Copy Room Code</button><p id=mpLobby hidden style="white-space:pre-line"></p><button id=mpStart class=gold hidden onclick=mpBegin()>Start Online Game</button><p id=mpStatus role=status>Share a private room code with a friend.</p><button id=mpLeave class=red hidden onclick=mpLeave()>Leave Room / Return to Solo</button><button onclick=closeMultiplayer()>Return to Game</button></div></div><div id=newGameOverlay class=overlay hidden><div class=window><h2>Start a New Game?</h2><p style="text-align:center">Your current game and coins will be reset. Choose 3 or 5 players on the start menu.</p><button class=gold onclick=confirmNewGame()>New Game</button><button class=red onclick=closeNewGamePrompt()>Cancel</button></div></div><div id=victoryOverlay class=overlay hidden><div class=window style="text-align:center;border:3px solid #e6b94e"><h2>🏆 WE HAVE A WINNER!</h2><p id=victoryMessage></p><button class=gold onclick=returnToStartMenu()>Play Again</button></div></div><script>const e=e=>document.getElementById(e);try{(()=>{
   /* Beans: procedurally painted woodland garden. No background image assets.
      The scene is cached by the canvas itself and redrawn only when resized. */
