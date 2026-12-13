@@ -1,0 +1,821 @@
+<!DOCTYPE html><html lang=en><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Beans</title><style>*{box-sizing:border-box}html{background:#142c20;height:100%;overflow:hidden}body{margin:0 auto;width:100%;max-width:600px;height:100dvh;display:flex;flex-direction:column;padding:max(6px,env(safe-area-inset-top)) 8px max(70px,env(safe-area-inset-bottom));font-family:Georgia,serif;color:#f8e8bd;touch-action:manipulation;overflow:hidden;isolation:isolate}#woodlandCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;visibility:hidden}#woodlandCanvas.scene-ready{visibility:visible}[hidden]{display:none!important}button{appearance:none;border:1px solid #dfbd75;border-radius:9px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:bold;color:#fff1cf;min-height:32px;padding:6px;touch-action:manipulation;background:linear-gradient(#a0c169,#638a40 43%,#304e28 48%,#304e28 75%,#668b40);box-shadow:inset 0 0 0 2px #5e482b,inset 0 3px 3px #ffedbd55,0 3px 5px #09170dbb;text-shadow:0 2px 2px #251d12;-webkit-tap-highlight-color:transparent}button:active:not(:disabled){transform:translateY(2px);filter:brightness(.9)}button:disabled{opacity:.45;filter:saturate(.5)}.gold{background:linear-gradient(#f4d18a,#b58b3e 43%,#79501f 48%,#79501f 75%,#b58b3e)}.blue{background:linear-gradient(#a7d8dd,#588a9b 43%,#294c5a 48%,#294c5a 75%,#588a9b)}.red{background:linear-gradient(#d2a184,#a55c48 43%,#603026 48%,#603026 75%,#a55c48)}.wood{position:relative;border:1px solid #c6a064;border-radius:12px;padding:6px;background:linear-gradient(135deg,#967046,#4c3524 40%,#3b2c20 70%,#87603a);box-shadow:inset 0 0 0 3px #62482c,inset 0 0 0 4px #b08c53,0 4px 9px #07190eaa}header{position:relative;margin:0 0 4px;text-align:center;flex-shrink:0}.logo{margin:auto;width:65%;padding:5px 3px}.logo-inner{background:linear-gradient(#385637,#203b2a);border:1px solid #ae9155;border-radius:7px;padding:3px 2px 5px}.logo h1{font-size:clamp(22px,7vw,36px);letter-spacing:4px;color:#f4d697;margin:0;text-shadow:0 2px #674422,0 4px 4px #07160c}.subtitle{font:bold 7px Arial;letter-spacing:1.5px;color:#ced8a7;margin-top:2px}header{display:grid;grid-template-columns:32px 32px minmax(0,1fr) 32px 32px;gap:4px;align-items:center}.icon-button{position:static;width:32px;height:32px;padding:2px;font-size:16px;min-width:0}.new-game-button{font-size:16px}.logo{width:100%;min-width:0;margin:0}.logo h1{font-size:clamp(20px,6vw,36px)}.section-title{text-align:center;font:bold 9px Arial;letter-spacing:2px;color:#f7e8c5;text-shadow:0 2px 3px #172719;margin:0 0 4px;flex-shrink:0}.opponents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;flex-shrink:0}.opponent-player{padding:4px}.opponent-inner{background:linear-gradient(#37533b,#213c2a);border:1px solid #937948;border-radius:7px;padding:4px}.opponent-heading{display:flex;justify-content:space-between;align-items:center;margin:0 0 4px;gap:4px}.opponent-heading h2{font-size:13px;margin:0}.score{display:flex;align-items:center;gap:3px;color:#ffe09a;font-weight:bold;font-size:12px}.coin{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border:1px solid #ffe098;border-radius:50%;background:linear-gradient(#ffe59a,#d6a23d,#a97520);box-shadow:inset 0 0 0 2px #c38f32,0 1px 2px #241c12;color:#865720;font:bold 10px Georgia;flex-shrink:0}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.opponent-field{background:linear-gradient(#79583a,#4e3526);border:1px solid #ad8b51;border-radius:6px;text-align:center;min-width:0;min-height:36px;padding:3px 2px}.field-label{color:#e1c699;font:bold 7px Arial;letter-spacing:.7px;margin-bottom:2px}.opponent-field-content{font:bold 9px Arial;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px;min-height:14px}.empty{color:#d4bd96;font-size:11px;font-style:italic}.turn-banner{margin:6px auto;width:80%;padding:4px;border:1px solid #e4c480;border-radius:30px;background:linear-gradient(#638a49,#2b4c2d);color:#fff0b7;text-align:center;font:bold 10px Arial;letter-spacing:1px;box-shadow:0 3px 5px #1a2a19aa;flex-shrink:0}.player-header{padding:4px;margin-bottom:4px;flex-shrink:0}.player-header-inner{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#37563b,#223d2a);padding:5px;border:1px solid #967b45;border-radius:7px}#playerNameLabel{color:#b5d18d;font:bold 8px Arial;letter-spacing:1.8px}.player-header h2{font-size:16px;margin:1px 0 0}.player-header .score{font-size:18px}.player-header .coin{width:22px;height:22px;font-size:14px}.player-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex:1;min-height:140px;margin-bottom:8px}.player-fields>div{display:flex;flex-direction:column;min-height:0}.field{flex:1;display:flex;flex-direction:column;min-width:0;padding:6px;overflow:hidden;background:repeating-linear-gradient(0deg,#62432b 0,#795333 9px,#9b7043 11px,#513522 14px,#513522 16px);border:3px solid #8d6b41;border-radius:10px;box-shadow:inset 0 0 0 1px #d4af72,inset 0 0 12px #352417dd,0 4px 6px #17231588}.field-title{border:1px solid #b49a61;border-radius:5px;background:#282e20e8;color:#f9dfab;text-align:center;min-height:22px;padding:3px;font-size:12px;font-weight:bold;flex-shrink:0}.field-content{flex:1;display:flex;justify-content:center;align-items:center;gap:8px;min-height:0}.player-field-art{display:block;height:100%;max-height:200px;aspect-ratio:.72;width:auto;max-width:65%;flex-shrink:0;overflow:hidden;border:2px solid #e1ba70;border-radius:6px;box-shadow:0 3px 5px #281c13aa}.player-field-art.stacked{position:relative;overflow:visible;isolation:isolate}.player-field-art.stacked::before{content:"";position:absolute;inset:-2px;border:2px solid #e1ba70;border-radius:6px;background:linear-gradient(145deg,#71844e,#34472f);transform:translate(4px,-3px) rotate(3deg);z-index:-1;box-shadow:0 2px 4px #281c13aa}.player-field-art.stacked.deep::after{content:"";position:absolute;inset:-2px;border:2px solid #c6a064;border-radius:6px;background:linear-gradient(145deg,#71844e,#34472f);transform:translate(8px,-6px) rotate(6deg);z-index:-2;box-shadow:0 2px 4px #281c13aa}.player-field-art.stacked .player-field-card{position:relative;z-index:1}.player-field-card{width:100%;height:100%;display:block;object-fit:cover;border-radius:4px}.harvest{width:100%;display:block;margin:6px auto 0;font-size:11px;min-height:28px;padding:3px;flex-shrink:0}.status-row{display:flex;align-items:center;margin:0 0 4px;gap:4px;min-height:36px;flex-shrink:0}.status{flex:1;min-width:0;background:#273d29e8;border:1px solid #ada16a;border-radius:8px;padding:5px;color:#f7e8c6;font-size:10px;line-height:1.3;text-align:center;box-shadow:0 3px 5px #13221866;overflow-wrap:anywhere}.cat-area{width:45px;flex-shrink:0;text-align:center}#catCanvas{width:45px;height:31px;display:block}.cat-name{font-size:8px;color:#f0dfb5;text-shadow:0 1px 3px #182315}.hand-section{padding:4px;flex-shrink:0}.hand-inner{background:linear-gradient(#344b32,#263c2a);border:1px solid #987c45;border-radius:7px;padding:4px}.hand-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font:bold 9px Arial;letter-spacing:1px}#handCount{color:#bfce94;font-size:8px}.hand{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;align-items:stretch;margin-bottom:4px}.card{position:relative;min-width:0;aspect-ratio:.72;border:1px solid #bd995a;border-radius:5px;background:linear-gradient(#526e43,#213e2b);box-shadow:0 3px 5px #0c1d13b0;overflow:visible;color:#f9e2b5;font:bold 10px Georgia;text-align:center;display:flex;align-items:center;justify-content:center}.card img{width:100%;height:100%;display:block;border-radius:5px;object-fit:cover}.card.first{border:2px solid #ffe6a0;box-shadow:0 0 8px #f0cf7f88,0 3px 5px #09170d}.actions{display:flex;gap:4px;margin-top:4px}.actions button{flex:1;min-width:0;min-height:28px;font-size:10px;padding:2px}.overlay{position:fixed;inset:0;z-index:10000;background:#07150ddd;display:flex;align-items:center;justify-content:center;padding:15px}.window{width:100%;max-width:440px;max-height:80dvh;overflow:auto;padding:18px;color:#f5e5be;background:linear-gradient(#344b31,#203526);border:2px solid #d3ae66;border-radius:14px;box-shadow:inset 0 0 0 3px #695031,0 7px 20px #0009}.window h2{font-size:23px;text-align:center;color:#f2d597;margin:0 0 12px}.window h3{font-size:15px;color:#e5ce99;margin:13px 0 5px}.window p,.window li{font:12px/1.5 Arial;color:#e7e6d1}.window button{width:100%;margin-top:8px;min-height:38px}.window input,.window select{width:100%;padding:11px;background:#172c20;color:#f8e7c4;border:1px solid #b59b64;border-radius:6px;font-size:16px;margin:5px 0 9px}.window label{display:block;font-size:12px;margin-top:8px}.rules-table{border-collapse:collapse;width:100%;font:10px Arial;color:#f5e4bd}.rules-table td,.rules-table th{border:1px solid #7a754b;padding:6px 3px;text-align:center}.rules-table th{background:#4e6840}.trade-row{display:flex;gap:12px;align-items:center;justify-content:center;margin:15px 0}.trade-card{width:40%;max-width:130px;text-align:center;font-size:11px}.trade-card img{width:100%;aspect-ratio:.72;object-fit:cover;border-radius:7px;border:1px solid #dbb975}.trade-actions{display:flex;gap:8px}.trade-actions button{flex:1}#tradeCards .card{cursor:pointer}#tradeOverlay .window{overflow:hidden}#tradeCards{grid-template-columns:repeat(5,54px);justify-content:center;gap:4px;margin-top:4px;margin-bottom:0}#tradeOverlay .trade-row{margin:6px 0 2px}#tradeCards .card.sel{border:2px solid #ffe6a0;box-shadow:0 0 8px #f0cf7f88,0 3px 5px #09170d}#tradeOverlay,#computerTradeOverlay{align-items:flex-start;justify-content:center;padding:max(8px,env(safe-area-inset-top)) 10px 0;background:rgba(7,21,13,.20)}#tradeOverlay .window,#computerTradeOverlay .window{max-width:440px;max-height:55dvh;padding:12px;overscroll-behavior:contain}#tradeOverlay .window h2,#computerTradeOverlay .window h2{font-size:19px;margin-bottom:7px}#tradeOverlay .window label{margin-top:4px}#tradeOverlay .window select{padding:8px;margin:3px 0 5px}#tradeOverlay .window select{color:#ffe9a8;font-weight:bold}#tradeOverlay .window select{appearance:none;-webkit-appearance:none;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='14'%3E%3Cpath d='M1 5l5-5 5 5z' fill='white'/%3E%3Cpath d='M1 9l5 5 5-5z' fill='white'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:12px 14px}.window select option{background:#203526;color:#ffe9a8}.window select option:checked{background:#b58b3e;color:#fff}#tradeOverlay .window button,#computerTradeOverlay .window button{min-height:32px;margin-top:5px}#computerTradeOverlay .trade-row{margin:8px 0}#computerTradeOverlay .trade-card{max-width:90px}#computerTradeOverlay .window p{margin:5px 0}.splash-screen{position:fixed;inset:0;z-index:30000;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 45% 25%,#69834b,#274831 45%,#10281c 85%);text-align:center;padding:25px}.splash-content{width:100%;max-width:400px}.splash-title{font-size:clamp(65px,19vw,100px);letter-spacing:5px;margin:0;color:#f0cf8a;text-shadow:0 5px #795126,0 8px 12px #07180f}.splash-subtitle{color:#e7d7ad;font-size:16px;margin-bottom:45px}.splash-play{width:75%;min-height:55px;font-size:23px}.splash-credit{margin-top:55px;color:#e5d4a4;font-size:12px}@media(max-height:700px){.logo{padding:3px}.logo h1{font-size:20px}.subtitle,.section-title{display:none}.turn-banner{margin:3px auto;padding:2px}.player-header h2{font-size:14px}.player-fields{min-height:90px}.field-title{font-size:11px;padding:2px;min-height:18px}.player-field-art{max-height:100px;max-width:60%}.harvest{min-height:24px;margin-top:2px}.status-row{margin:2px 0;min-height:30px}.status{padding:3px}.cat-area{display:none}.actions button{min-height:24px}#computerTradeOverlay .trade-card{max-width:72px}}/* Five-player compact opponent grid; gameplay stays within viewport. */
+.opponents{gap:3px}.opponent-player{padding:3px}.opponent-inner{padding:3px}.opponent-heading{margin:0 0 2px}.opponent-heading h2{font-size:11px}.opponent-heading .score{font-size:10px}.opponent-heading .coin{width:12px;height:12px;font-size:8px}.opponents .fields{gap:2px}.opponent-field{min-height:27px;padding:2px 1px}.field-label{font-size:6px;margin-bottom:1px}.opponent-field-content{font-size:8px;min-height:10px}.opponent-field .empty{font-size:9px}.player-fields{min-height:0}.player-fields>div,.field{min-height:0}.player-field-art{max-height:100%;min-height:0}.status-row{min-height:28px}.hand-section{min-height:0}@media(max-height:700px){.opponent-player,.opponent-inner{padding:2px}.opponent-field{min-height:22px;padding:1px}.opponent-heading h2{font-size:10px}.opponent-field-content{min-height:9px;font-size:7px}.player-fields{min-height:0}.hand .card{max-height:90px}}
+.splash-subtitle{margin-bottom:26px}.player-count-picker{width:85%;max-width:320px;margin:0 auto 22px}.player-count-label{font:bold 10px Arial;letter-spacing:1.8px;color:#f2d597;margin:0 0 9px}.player-count-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.player-count-option{min-height:59px;padding:8px 4px;background:linear-gradient(#52764a,#253f2b);border:1px solid #a89058;color:#f4dfab;font-size:16px}.player-count-option small{display:block;font:10px Arial;color:#d3dcb0;margin-top:4px}.player-count-option[aria-pressed=true]{border:2px solid #ffe6a0;box-shadow:inset 0 0 0 2px #695031,0 0 12px #f0cf7f88;background:linear-gradient(#77974f,#36572f)}.splash-credit{margin-top:36px}@media(max-height:550px){.splash-subtitle{margin-bottom:14px}.player-count-picker{margin-bottom:14px}.splash-credit{margin-top:18px}.splash-title{font-size:clamp(45px,15vw,70px)}}
+/* Deal the opening hand in sequence; only newly drawn cards slide in after a turn. */
+#hand .card.deal-in{animation:beanDeal .36s cubic-bezier(.18,.72,.22,1) both}
+#hand .card.draw-in{animation:beanDraw .30s cubic-bezier(.15,.75,.25,1) both}
+@keyframes beanDeal{0%{opacity:0;transform:translate(65px,-88px) rotate(13deg) scale(.82)}65%{opacity:1;transform:translate(-2px,3px) rotate(-2deg) scale(1.02)}100%{opacity:1;transform:none}}
+@keyframes beanDraw{0%{opacity:0;transform:translateX(75px) rotate(5deg) scale(.94)}100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#hand .card.deal-in,#hand .card.draw-in{animation:none!important}}
+/* The planted card travels from its real hand position to its destination field. */
+.plant-flight{position:fixed;z-index:9500;pointer-events:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;overflow:hidden;border:2px solid #ffe6a0;border-radius:6px;background:linear-gradient(#526e43,#213e2b);box-shadow:0 5px 12px #07160c99;color:#f9e2b5;text-align:center;font:bold 10px Georgia;transform-origin:0 0;will-change:transform;animation:beanPlantFlight .42s cubic-bezier(.2,.72,.27,1) both}
+.plant-flight img{display:block;width:100%;height:100%;object-fit:cover;border-radius:4px}
+@keyframes beanPlantFlight{0%{transform:translate(0,0) scale(1)}100%{transform:translate(var(--plant-x),var(--plant-y)) scale(var(--plant-sx),var(--plant-sy))}}
+.field-content.plant-arriving .player-field-art{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.plant-flight{display:none!important}.field-content.plant-arriving .player-field-art{visibility:visible}}
+#hand:empty::before{content:"";display:block;aspect-ratio:.72;visibility:hidden}
+@media(max-height:700px){#hand:empty::before{max-height:90px}}
+
+/* Compact multiplayer lobby: fit the full room controls on mobile without scrolling. */
+#multiplayerOverlay{padding:max(8px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom))}
+#multiplayerOverlay .window{max-width:380px;max-height:none;padding:12px;overflow:visible;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center}
+#multiplayerOverlay .window>*{grid-column:1/-1;min-width:0;margin:0}
+#multiplayerOverlay .window h2{font-size:20px;line-height:1.15;margin:0 0 2px}
+#multiplayerOverlay .window p{font:11px/1.3 Arial;overflow-wrap:anywhere}
+#multiplayerOverlay .window label{font-size:11px}
+#multiplayerOverlay .window input{padding:7px 9px;min-height:34px;font-size:16px}
+#multiplayerOverlay .window button{min-height:32px;padding:5px;font-size:11px}
+#multiplayerOverlay #mpCreate{grid-column:1}
+#multiplayerOverlay #mpJoin{grid-column:2}
+#multiplayerOverlay .mp-player-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+#multiplayerOverlay .mp-player-picker button{margin:0}
+#multiplayerOverlay .mp-player-picker button[aria-pressed=true]{border:2px solid #ffe6a0;background:linear-gradient(#77974f,#36572f);box-shadow:inset 0 0 0 2px #695031,0 0 6px #f0cf7f88}
+#multiplayerOverlay .mp-player-picker button:disabled[aria-pressed=true]{opacity:.85;filter:none}
+#multiplayerOverlay #mpLobby{background:#172c20;border:1px solid #937948;border-radius:6px;padding:6px;text-align:center}
+#multiplayerOverlay #mpStatus{text-align:center;color:#e5ce99}
+@media(max-height:580px){#multiplayerOverlay .window{padding:9px;gap:4px}#multiplayerOverlay .window h2{font-size:17px}#multiplayerOverlay .window p{font-size:10px;line-height:1.2}#multiplayerOverlay .window button{min-height:28px;padding:3px}#multiplayerOverlay .window input{min-height:30px;padding:4px 7px}#multiplayerOverlay #mpLobby{padding:3px}}
+
+/* Keep the welcome form above the on-screen keyboard. */
+#nameOverlay{align-items:stretch;top:var(--name-viewport-top,0px);bottom:auto;height:var(--name-viewport-height,100dvh);padding:max(8px,env(safe-area-inset-top)) 12px 8px}
+#nameOverlay .window{max-height:none;min-height:0;overflow:auto;padding:12px;display:flex;flex-direction:column;justify-content:space-evenly;gap:4px}
+#nameOverlay .window>*{flex-shrink:0}
+#nameOverlay .window button{flex:0 0 auto}
+#nameOverlay .window h2{font-size:21px;margin:0 0 7px}
+#nameOverlay .window p{margin:0 0 6px;line-height:1.3}
+#nameOverlay .window input{margin:3px 0 5px;padding:8px;font-size:16px}
+#nameOverlay .window button{min-height:34px;margin-top:5px;padding:5px}
+#nameOverlay .credits{margin-top:8px!important}
+
+/* Match the hand card frame on planted cards; leave room so the field never clips it. */
+.field-content{padding:4px 6px;min-height:0}
+.player-field-art{position:relative;isolation:isolate;box-sizing:border-box;height:100%;max-height:100%;max-width:100%;min-height:0;border:2px solid #ffe6a0;padding:0;background:#bd995a;border-radius:6px;overflow:visible;box-shadow:0 0 8px #f0cf7f88,0 3px 5px #09170d}
+.player-field-art .player-field-card{position:relative;z-index:1;display:block;width:100%;height:100%;border:0;border-radius:3px;object-fit:fill;background:#263c2a;box-shadow:none}
+.player-field-art.stacked::before,.player-field-art.stacked.deep::after{border-color:#e1ba70}
+
+.bean-image-fallback{display:flex!important;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere;padding:3px;color:#f9e2b5;font:bold 10px Georgia;background:linear-gradient(#526e43,#213e2b);width:100%;height:100%;border-radius:4px}
+
+/* Lower planted cards slightly without changing their size. */
+.player-field-art{top:6px}
+
+/* Leafy garden borders, drawn in inline vector shapes; no layout or gameplay changes. */
+.player-fields .field{position:relative;isolation:isolate}
+.player-fields .field::before,.player-fields .field::after{
+  content:"";position:absolute;top:27px;bottom:0;width:clamp(21px,19%,33px);z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20width%3D%2235%22%20height%3D%22132%22%20viewBox%3D%220%200%2035%20132%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22leaf%22%20x1%3D%220%25%22%20x2%3D%22100%25%22%20y1%3D%220%25%22%20y2%3D%2235%25%22%3E%3Cstop%20stop-color%3D%22%23254b24%22%2F%3E%3Cstop%20offset%3D%22.38%22%20stop-color%3D%22%23579c32%22%2F%3E%3Cstop%20offset%3D%22.72%22%20stop-color%3D%22%23a5c64c%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23466c24%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22young%22%20x1%3D%220%25%22%20x2%3D%22100%25%22%20y1%3D%220%25%22%20y2%3D%2240%25%22%3E%3Cstop%20stop-color%3D%22%233c6a2d%22%2F%3E%3Cstop%20offset%3D%22.48%22%20stop-color%3D%22%239bcf54%22%2F%3E%3Cstop%20offset%3D%22.8%22%20stop-color%3D%22%23d0df72%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%236d9b38%22%2F%3E%3C%2FlinearGradient%3E%3Cg%20id%3D%22sprig%22%3E%3Cpath%20d%3D%22M0%200%20C-8%20-5%20-9%20-16%200%20-25%20C8%20-18%209%20-7%200%200Z%22%20fill%3D%22%23243b20%22%20stroke%3D%22%23263e20%22%20stroke-width%3D%221.4%22%20transform%3D%22translate%281%201%29%22%2F%3E%3Cpath%20d%3D%22M0%200%20C-8%20-5%20-9%20-16%200%20-25%20C8%20-18%209%20-7%200%200Z%22%20fill%3D%22url%28%23leaf%29%22%20stroke%3D%22%23466b28%22%20stroke-width%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M0%20-1%20Q-1%20-13%200%20-23%20M0%20-7%20Q-4%20-11%20-5%20-14%20M0%20-12%20Q4%20-16%205%20-18%22%20fill%3D%22none%22%20stroke%3D%22%23d9ec94%22%20stroke-width%3D%22.65%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M-3%20-18%20Q-6%20-15%20-5%20-11%22%20fill%3D%22none%22%20stroke%3D%22%23e7f1b0%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20id%3D%22small%22%3E%3Cpath%20d%3D%22M0%200%20C-5%20-4%20-6%20-11%200%20-18%20C7%20-13%206%20-5%200%200Z%22%20fill%3D%22url%28%23young%29%22%20stroke%3D%22%233b5f26%22%20stroke-width%3D%22.65%22%2F%3E%3Cpath%20d%3D%22M0%20-1%20Q-1%20-10%200%20-16%22%20fill%3D%22none%22%20stroke%3D%22%23e2efac%22%20stroke-width%3D%22.65%22%2F%3E%3C%2Fg%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M9%20-8%20C21%2010%205%2028%2012%2045%20C22%2060%204%2081%2012%20101%20C18%20112%2012%20126%209%20140%22%20stroke%3D%22%231e3521%22%20stroke-width%3D%223.2%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M9%20-8%20C21%2010%205%2028%2012%2045%20C22%2060%204%2081%2012%20101%20C18%20112%2012%20126%209%20140%22%20stroke%3D%22%23709342%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%2F%3E%3Cg%3E%3Cuse%20xlink%3Ahref%3D%22%23sprig%22%20x%3D%2213%22%20y%3D%2213%22%20transform%3D%22rotate%2855%2013%2013%29%22%2F%3E%3Cuse%20xlink%3Ahref%3D%22%23small%22%20x%3D%2212%22%20y%3D%2224%22%20transform%3D%22rotate%28-62%2012%2024%29%22%2F%3E%3Cuse%20xlink%3Ahref%3D%22%23sprig%22%20x%3D%2210%22%20y%3D%2242%22%20transform%3D%22rotate%2861%2010%2042%29%22%2F%3E%3Cuse%20xlink%3Ahref%3D%22%23small%22%20x%3D%2213%22%20y%3D%2249%22%20transform%3D%22rotate%28-43%2013%2049%29%22%2F%3E%3Cuse%20xlink%3Ahref%3D%22%23sprig%22%20x%3D%2213%22%20y%3D%2267%22%20transform%3D%22rotate%2854%2013%2067%29%22%2F%3E%3Cuse%20xlink%3Ahref%3D%22%23small%22%20x%3D%2210%22%20y%3D%2279%22%20transform%3D%22rotate%28-65%2010%2079%29%22%2F%3E%3Cuse%20xlink%3Ahref%3D%22%23sprig%22%20x%3D%2211%22%20y%3D%2299%22%20transform%3D%22rotate%2859%2011%2099%29%22%2F%3E%3Cuse%20xlink%3Ahref%3D%22%23small%22%20x%3D%2214%22%20y%3D%22107%22%20transform%3D%22rotate%28-55%2014%20107%29%22%2F%3E%3Cuse%20xlink%3Ahref%3D%22%23sprig%22%20x%3D%2210%22%20y%3D%22130%22%20transform%3D%22rotate%2855%2010%20130%29%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-repeat:repeat-y;background-size:100% auto;background-position:center top;
+}
+.player-fields .field::before{left:0}
+.player-fields .field::after{right:0;transform:scaleX(-1)}
+.player-fields .field-title,.player-fields .field-content{position:relative;z-index:1}
+@media(max-height:700px){.player-fields .field::before,.player-fields .field::after{top:23px;width:clamp(18px,17%,29px)}}
+
+/* Make blocked planting visible without moving the controls or changing field sizes. */
+#plantButton{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#plantButton:active:not(:disabled){transform:none;filter:brightness(.86)}
+#plantButton.plant-needs-harvest:not(:disabled){color:#ffe4a2;border-color:#ffe6a0}
+.status.plant-blocked{border-color:#f3ca7b;color:#ffe4a2;background:#54351f}
+.harvest.harvest-hint:not(:disabled){animation:harvestHint .65s ease-in-out 3}
+@keyframes harvestHint{0%,100%{box-shadow:inset 0 0 0 2px #5e482b,0 3px 5px #09170dbb}50%{box-shadow:inset 0 0 0 2px #f7d17c,0 0 12px #ffd97ccc}}
+@media(prefers-reduced-motion:reduce){.harvest.harvest-hint:not(:disabled){animation:none;outline:2px solid #ffe6a0}}
+/* Network-independent labels use the same space as the original card art. */
+.trade-card>.bean-image-fallback{aspect-ratio:.72;height:auto;border:1px solid #dbb975;border-radius:7px}
+.bean-image-fallback{min-width:0}
+
+/* Stable, immediate touch targets: visual size and layout stay unchanged. */
+button[data-fast-tap]{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button[data-fast-tap]:active:not(:disabled),button[data-fast-tap].tap-pressed:not(:disabled){transform:none;filter:brightness(.86)}
+.player-fields .harvest,.actions button{z-index:2}
+#hand .card,.plant-flight{pointer-events:none}
+</style></head><body><canvas id=woodlandCanvas></canvas><div id=splashScreen class=splash-screen><div class=splash-content><h1 class=splash-title>BEANS</h1><p class=splash-subtitle>A little game of beans</p><div class="player-count-picker" role="group" aria-label="Total players"><div class="player-count-label">SELECT PLAYER COUNT</div><div class="player-count-options"><button id=choose3 class=player-count-option aria-pressed=true onclick="selectPlayerCount(3)">3 PLAYERS<small>2 opponents</small></button><button id=choose5 class=player-count-option aria-pressed=false onclick="selectPlayerCount(5)">5 PLAYERS<small>4 opponents</small></button></div></div><button class="gold splash-play" onclick=startBeans()>PLAY</button><div id=saveVersion style="font-size:11px;margin-top:8px">Autosave v2</div><p class=splash-credit>Made by Oruninn, Quip, Yuki, and Jelly</p></div></div><header><button class="gold icon-button rules-button" onclick=openRules()>📖</button><button class="gold icon-button new-game-button" aria-label="New game" title="New game" onclick=openNewGamePrompt()>💾</button><div class="wood logo"><div class=logo-inner><h1>BEANS</h1><div class=subtitle>THE WOODLAND HARVEST</div></div></div><button id=soundToggle class="icon-button sound-toggle" onclick=toggleSound()>🔊</button><button class="gold icon-button" aria-label="Multiplayer" title="Multiplayer" onclick=openMultiplayer()>👥</button></header><div class=section-title id=opponentsTitle>COMPUTER OPPONENTS</div><div class=opponents><div class="wood opponent-player"><div class=opponent-inner><div class=opponent-heading><h2 id=opponentNameAlex>Alex</h2><div class=score><span class=coin>B</span><span id=alexCoins>0</span></div></div><div class=fields><div class=opponent-field><div class=field-label>FIELD 1</div><div id=alexField1 class=opponent-field-content></div></div><div class=opponent-field><div class=field-label>FIELD 2</div><div id=alexField2 class=opponent-field-content></div></div></div></div></div><div class="wood opponent-player"><div class=opponent-inner><div class=opponent-heading><h2 id=opponentNameJamie>Jamie</h2><div class=score><span class=coin>B</span><span id=jamieCoins>0</span></div></div><div class=fields><div class=opponent-field><div class=field-label>FIELD 1</div><div id=jamieField1 class=opponent-field-content></div></div><div class=opponent-field><div class=field-label>FIELD 2</div><div id=jamieField2 class=opponent-field-content></div></div></div></div></div><div class="wood opponent-player"><div class=opponent-inner><div class=opponent-heading><h2 id=opponentNameRobin>Robin</h2><div class=score><span class=coin>B</span><span id=robinCoins>0</span></div></div><div class=fields><div class=opponent-field><div class=field-label>FIELD 1</div><div id=robinField1 class=opponent-field-content></div></div><div class=opponent-field><div class=field-label>FIELD 2</div><div id=robinField2 class=opponent-field-content></div></div></div></div></div><div class="wood opponent-player"><div class=opponent-inner><div class=opponent-heading><h2 id=opponentNameMorgan>Morgan</h2><div class=score><span class=coin>B</span><span id=morganCoins>0</span></div></div><div class=fields><div class=opponent-field><div class=field-label>FIELD 1</div><div id=morganField1 class=opponent-field-content></div></div><div class=opponent-field><div class=field-label>FIELD 2</div><div id=morganField2 class=opponent-field-content></div></div></div></div></div></div><div id=turnBanner class=turn-banner>✦ YOUR TURN ✦</div><div class="wood player-header"><div class=player-header-inner><div><div id=playerNameLabel>YOUR PLAYING AREA</div><h2>Your Garden</h2></div><div class=score><span class=coin>B</span><span id=coins>0</span></div></div></div><div class=player-fields><div><div class=field><div class=field-title id=fieldTitle1>Field 1</div><div class=field-content id=field1></div></div><button id=harvest0 class="gold harvest" type=button data-fast-tap>Harvest</button></div><div><div class=field><div class=field-title id=fieldTitle2>Field 2</div><div class=field-content id=field2></div></div><button id=harvest1 class="gold harvest" type=button data-fast-tap>Harvest</button></div></div><div class=status-row><div id=status class=status>A beautiful day to grow some beans.</div><div class=cat-area><canvas id=catCanvas></canvas><div class=cat-name>Kohaku</div></div></div><div class="wood hand-section"><div class=hand-inner><div class=hand-heading><span id=handTitle>YOUR HAND</span><span id=handCount>0 CARDS</span></div><div class=hand id=hand></div><div class=actions><button id=plantButton type=button data-fast-tap>🌱 PLANT BEAN</button><button id=tradeButton class=blue type=button data-fast-tap>⇄ TRADE BEANS</button><button id=endTurnButton class=gold type=button data-fast-tap disabled>✓ END TURN</button></div></div></div><div id=nameOverlay class=overlay><div class=window><h2>Welcome to Beans</h2><p style=text-align:center>What would you like your player name to be?</p><input id=playerNameInput type=text maxlength=20 placeholder="Enter your name"><button id=startGameButton onclick=submitPlayerName() disabled>Start Game 🌱</button><button class=blue onclick=openInstallInstructions()>How to Install Beans</button><div class=credits style="display:block;text-align:center;margin-top:18px;font-size:10px;color:#91a898;">Made by Oruninn, Quip, Yuki, and Jelly</div></div></div><div id=tradeOverlay class=overlay hidden><div class=window><h2>Make a Trade</h2><p id=mpTradeNote hidden>Trades with human players require their approval.</p><label>Choose an opponent:</label><select id=tradeOpponent><option value=alex>Alex</option><option value=jamie>Jamie</option><option value=robin>Robin</option><option value=morgan>Morgan</option></select><label>Tap a bean to offer:</label><div class=hand id=tradeCards style=margin-top:6px></div><div class=trade-row style="margin:8px 0"><div class=trade-card id=tradePreview style=max-width:56px></div></div><div class=trade-actions><button type=button data-fast-tap data-tap-action="makeTrade">Offer Trade</button><button class=red type=button data-fast-tap data-tap-action="closeTradePanel">Cancel</button></div></div></div><div id=computerTradeOverlay class=overlay hidden><div class=window><h2>Trade Offer</h2><p id=computerTradeMessage></p><div class=trade-row id=computerTradeRow></div><div class=trade-actions><button type=button data-fast-tap data-tap-action="acceptComputerTrade">Accept</button><button class=red type=button data-fast-tap data-tap-action="declineComputerTrade">Decline</button></div></div></div><div id=installOverlay class=overlay hidden><div class=window><h2>Install Beans</h2><div role="note" style="border:1px solid #e4c480;border-radius:8px;padding:9px;background:#79501f;color:#fff1cf"><strong>⚠️ Frequent Updates</strong><p style="margin:5px 0 0;color:#fff1cf">Beans is updated frequently! If your installed version is out of date, you may need to remove Beans from your home screen and reinstall it from the original website to get the latest version.</p></div><h3>iPhone / iPad</h3><ol><li>Open Beans in Safari.</li><li>Tap the Share button.</li><li>Choose Add to Home Screen.</li><li>Tap Add.</li></ol><h3>Android</h3><ol><li>Open Beans in Chrome.</li><li>Tap the three-dot menu.</li><li>Select Install App or Add to Home Screen.</li><li>Confirm the installation.</li></ol><button onclick=closeInstallInstructions()>Got It!</button></div></div><div id=guideOverlay class=overlay hidden><div class=window><h2>Beans Guide</h2><p style="text-align:center">What would you like to learn?</p><button class=blue onclick=openMultiplayerGuide()>👥 Multiplayer</button><p style="text-align:center;margin:5px 0 12px">How to connect and play with friends</p><button class=gold onclick=openGameRules()>📖 Game Rules</button><p style="text-align:center;margin:5px 0 12px">Learn how to play Beans</p><button class=red onclick=closeGuide()>Close</button></div></div><div id=multiplayerGuideOverlay class=overlay hidden><div class=window><h2>Multiplayer Guide 👥</h2><button class=red onclick=openRules()>← Back to Guide</button><h3>How to play with friends</h3><p>Everyone needs an internet connection and the same version of Beans.</p><ol><li>Choose 3 or 5 players on the start menu, tap Play, and enter your name.</li><li>The host taps the 👥 button, selects 3 or 5 players, then taps Create Room.</li><li>Copy the private room code and share it with your friends.</li><li>Each friend opens Beans, taps the 👥 button, enters the room code and selects Join Room.</li><li>Once at least one friend joins, the host taps Start Online Game.</li></ol><h3>Multiplayer Player Count</h3><p>The player count selected in the multiplayer window determines the maximum number of players in the room you create, including yourself.</p><ul><li><strong>3 Players:</strong> You and up to two friends.</li><li><strong>5 Players:</strong> You and up to four friends.</li></ul><p>Empty seats are filled by computer opponents. When joining a room, the host's selected player count applies.</p><h3>While playing online</h3><p>Players take turns on their own devices. Human players must accept or decline trade offers. Empty seats are controlled by the computer.</p><h3>Leaving a room</h3><p>Tap the 👥 button and choose Leave Room / Return to Solo. If a player disconnects during a game, leave the room and create or join a new one to play again.</p><button onclick=openRules()>← Back to Guide</button><button class=red onclick=closeGuide()>Return to Game</button></div></div><div id=rulesOverlay class=overlay hidden><div class=window><h2>Beans Rules</h2><button class=red onclick=openRules()>← Back to Guide</button><h3>1. Objective</h3><p>Be the first player to earn 30 coins by planting and harvesting beans.</p><h3>2. Starting the Game</h3><p>You and your opponents each begin with five cards, two empty bean fields and zero coins. Choose three or five total players on the start menu.</p><h3>3. Planting</h3><ul><li>You must plant the first card in your hand.</li><li>Only matching bean types may share a field.</li><li>If neither field can accept your bean, harvest a field first.</li><li>After planting the first card, you may plant the next card in your hand, trade, harvest, or end your turn.</li><li>Plant at most two cards per turn. You always have exactly two fields; harvest if neither can accept a bean.</li><li>Tap End Turn after planting one bean if you want to skip the second. Planting the second bean automatically ends your turn.</li></ul><h3>4. Trading</h3><ul><li>One successful player-initiated trade per turn.</li><li>Opponents can only return beans that match your planted fields.</li><li>The returned bean must differ from the offered bean.</li><li>Opponents always accept eligible beans matching their fields or pairs in their hands.</li><li>Rejected trades do not count against you.</li><li>Computer opponents may offer trades during their turns.</li></ul><h3>5. Harvesting</h3><p>Harvest a field to earn coins based on the number of beans planted. A single bean earns zero coins. Harvesting does not end your turn.</p><h3>6. Scoring</h3><table class=rules-table><tr><th>Bean</th><th>1 Coin</th><th>2 Coins</th><th>3 Coins</th><th>4 Coins</th></tr><tr><td>Coffee</td><td>4</td><td>7</td><td>10</td><td>12</td></tr><tr><td>Wax</td><td>4</td><td>6</td><td>9</td><td>11</td></tr><tr><td>Blue</td><td>4</td><td>6</td><td>8</td><td>10</td></tr><tr><td>Chili</td><td>3</td><td>6</td><td>8</td><td>9</td></tr><tr><td>Stink</td><td>3</td><td>5</td><td>7</td><td>8</td></tr><tr><td>Green</td><td>3</td><td>5</td><td>6</td><td>7</td></tr><tr><td>Soy</td><td>2</td><td>4</td><td>6</td><td>7</td></tr><tr><td>Black-eyed</td><td>2</td><td>4</td><td>5</td><td>6</td></tr><tr><td>Red</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><td>Garden</td><td>—</td><td>2</td><td>3</td><td>—</td></tr><tr><td>Cocoa</td><td>—</td><td>2</td><td>3</td><td>4</td></tr></table><h3>7. Computer Opponents</h3><p>All computer opponents plant their first card, then may plant their second if it fits an existing or empty field. They automatically harvest their smaller field when necessary for the first card.</p><h3>8. Drawing</h3><p>After all opponents finish their turns, draw back to five cards (if available). Discarded beans are reshuffled when needed.</p><h3>9. Winning</h3><p>The first player to reach 30 coins immediately wins.</p><button onclick=openRules()>← Back to Guide</button><button class=red onclick=closeGuide()>Return to Game</button></div></div><div id=multiplayerOverlay class=overlay hidden><div class=window><h2>Multiplayer 👥</h2><p style="text-align:center"><span id=mpCapacity>Play with up to two friends.</span> Empty seats use AI. The host sets player count. Starting a room replaces your current game.</p><div class=mp-player-picker role=group aria-label="Multiplayer player count"><button id=mpChoose3 aria-pressed=true onclick=mpSelectCount(3)>3 PLAYERS</button><button id=mpChoose5 aria-pressed=false onclick=mpSelectCount(5)>5 PLAYERS</button></div><label for=mpCode>Room code (to join)</label><input id=mpCode maxlength=12 placeholder="Enter room code" autocomplete=off autocapitalize=characters><button id=mpCreate class=gold onclick=mpOpen(true)>Create Room</button><button id=mpJoin class=blue onclick=mpOpen(false)>Join Room</button><button id=mpCopy hidden onclick=mpCopy()>Copy Room Code</button><p id=mpLobby hidden style="white-space:pre-line"></p><button id=mpStart class=gold hidden onclick=mpBegin()>Start Online Game</button><p id=mpStatus role=status>Share a private room code with a friend.</p><button id=mpLeave class=red hidden onclick=mpLeave()>Leave Room / Return to Solo</button><button onclick=closeMultiplayer()>Return to Game</button></div></div><div id=newGameOverlay class=overlay hidden><div class=window><h2>Start a New Game?</h2><p style="text-align:center">Your current game and coins will be reset. Choose 3 or 5 players on the start menu.</p><button class=gold onclick=confirmNewGame()>New Game</button><button class=red onclick=closeNewGamePrompt()>Cancel</button></div></div><div id=victoryOverlay class=overlay hidden><div class=window style="text-align:center;border:3px solid #e6b94e"><h2>🏆 WE HAVE A WINNER!</h2><p id=victoryMessage></p><button class=gold onclick=returnToStartMenu()>Play Again</button></div></div><script>const e=e=>document.getElementById(e);try{(()=>{
+  /* Beans: procedurally painted woodland garden. No background image assets.
+     The scene is cached by the canvas itself and redrawn only when resized. */
+  const canvas=e("woodlandCanvas"),surface=document.createElement("canvas"),ctx=surface.getContext("2d",{alpha:false});
+  if(!ctx)return;
+  let W,H=900,seed=82191;
+  const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+  const between=(a,b)=>a+(b-a)*rand(),pick=a=>a[Math.floor(rand()*a.length)];
+  function linear(x,y,x2,y2,stops){
+    const g=ctx.createLinearGradient(x,y,x2,y2);stops.forEach(([p,c])=>g.addColorStop(p,c));return g;
+  }
+  function glow(x,y,r,color,outer="rgba(255,214,119,0)"){
+    const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,outer);
+    ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);
+  }
+  function oval(x,y,rx,ry,fill,angle=0){
+    if(rx<=0||ry<=0)return;ctx.beginPath();ctx.ellipse(x,y,rx,ry,angle,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();
+  }
+  function poly(points,fill,stroke,width=1){
+    ctx.beginPath();ctx.moveTo(...points[0]);points.slice(1).forEach(p=>ctx.lineTo(...p));ctx.closePath();ctx.fillStyle=fill;ctx.fill();
+    if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}
+  }
+  function line(points,color,width=1){
+    ctx.beginPath();ctx.moveTo(...points[0]);points.slice(1).forEach(p=>ctx.lineTo(...p));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap="round";ctx.lineJoin="round";ctx.stroke();
+  }
+  function leaf(x,y,len,angle,colors,vein=true){
+    ctx.save();ctx.translate(x,y);ctx.rotate(angle);
+    const g=linear(-len*.27,0,len*.27,0,[[0,colors[0]],[.48,colors[1]],[1,colors[2]]]);
+    ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(-len*.4,-len*.29,-len*.36,-len*.74,0,-len);
+    ctx.bezierCurveTo(len*.42,-len*.72,len*.31,-len*.23,0,0);ctx.fillStyle=g;ctx.fill();
+    if(vein){ctx.beginPath();ctx.moveTo(0,-1);ctx.quadraticCurveTo(-len*.06,-len*.5,0,-len*.89);ctx.strokeStyle="#d9ec9b55";ctx.lineWidth=Math.max(.45,len*.022);ctx.stroke()}
+    ctx.restore();
+  }
+  const greens=[["#163d2b","#4b833d","#80b047"],["#204528","#619c3e","#b3d064"],["#1c412e","#37754a","#8bb45b"],["#2c4928","#8ba43e","#d4da78"]];
+  const darkGreens=[["#102c26","#255538","#578449"],["#163c2c","#346e35","#66974a"]];
+  function shrub(x,y,size,light=true){
+    const palette=light?greens:darkGreens;oval(x,y+size*.18,size*.78,size*.23,"#10241b77");
+    for(let j=0;j<19;j++){
+      const angle=between(-1.55,1.55),len=between(.45,1)*size;
+      leaf(x+between(-size*.22,size*.22),y+between(-size*.15,size*.18),len,angle,pick(palette),len>12);
+    }
+  }
+  function fern(x,y,size){
+    for(let side of [-1,1]){
+      for(let j=0;j<4;j++){
+        const a=side*(.3+j*.34),l=size*(1-j*.12),dx=Math.sin(a)*l,dy=-Math.cos(a)*l;
+        line([[x,y],[x+dx*.53,y+dy*.57],[x+dx,y+dy]],"#9db65d",1.2);
+        for(let k=1;k<=6;k++){
+          const t=k/7,px=x+dx*t,py=y+dy*t;
+          leaf(px,py,l*.21*(1-t*.65),a-.85,greens[1],false);
+          leaf(px,py,l*.21*(1-t*.65),a+.85,greens[0],false);
+        }
+      }
+    }
+  }
+  function moss(x,y,w,h){
+    for(let j=0;j<17;j++)oval(x+between(-w,w),y+between(-h,h),between(1,5),between(.8,2.6),pick(["#4e722e","#799340","#a1ac52","#365a2c"]));
+  }
+  function stone(x,y,rx,ry,angle=0){
+    ctx.save();ctx.translate(x,y);ctx.rotate(angle);
+    const n=7+Math.floor(rand()*4),pts=[];
+    for(let j=0;j<n;j++){const a=j/n*Math.PI*2,k=between(.84,1.1);pts.push([Math.cos(a)*rx*k,Math.sin(a)*ry*k])}
+    poly(pts.map(([a,b])=>[a,b+3]),"#182a2377");
+    poly(pts,linear(-rx,-ry,rx,ry,[[0,"#c6bfa0"],[.36,"#8e9278"],[1,"#4b5951"]]),"#414d41",.65);
+    line(pts.slice(Math.floor(n*.58)), "#e5d9ad99",1.2);
+    for(let j=0;j<8;j++)oval(between(-.65,.65)*rx,between(-.6,.6)*ry,between(.5,1.8),between(.35,.9),"#e6dfb966");
+    if(rand()<.56)moss(-rx*.42,ry*.35,rx*.35,ry*.23);
+    ctx.restore();
+  }
+  function flower(x,y,size,palette){
+    const bend=between(-size*.35,size*.35);line([[x,y],[x+bend*.3,y-size*.7],[x+bend,y-size*1.65]],"#789745",1.1);
+    leaf(x,y-size*.45,size*.62,-.9,greens[1],false);
+    leaf(x,y-size*.65,size*.55,.9,greens[0],false);
+    const px=x+bend,py=y-size*1.65;
+    for(let j=0;j<5;j++){const a=j*Math.PI*2/5;oval(px+Math.sin(a)*size*.37,py+Math.cos(a)*size*.37,size*.37,size*.28,palette[j%palette.length],-a)}
+    oval(px,py,size*.19,size*.19,"#f6d77b");
+  }
+  function mushroom(x,y,s){
+    oval(x,y+2*s,12*s,4*s,"#19251a88");
+    ctx.beginPath();ctx.moveTo(x-3*s,y);ctx.quadraticCurveTo(x-2*s,y-8*s,x-3*s,y-13*s);ctx.lineTo(x+4*s,y-13*s);ctx.quadraticCurveTo(x+1*s,y-5*s,x+5*s,y);ctx.closePath();ctx.fillStyle=linear(x-4*s,y,x+5*s,y,[[0,"#ab936e"],[.55,"#f8e3b0"],[1,"#c5aa7c"]]);ctx.fill();
+    oval(x,y-12*s,12*s,4*s,"#a56d3c");
+    ctx.beginPath();ctx.moveTo(x-13*s,y-12*s);ctx.bezierCurveTo(x-12*s,y-25*s,x+6*s,y-29*s,x+13*s,y-12*s);ctx.quadraticCurveTo(x,y-9*s,x-13*s,y-12*s);ctx.fillStyle=linear(x,y-26*s,x,y-11*s,[[0,"#ffbb79"],[.4,"#e96c3d"],[1,"#982e24"]]);ctx.fill();
+    for(const [a,b,r] of [[-6,-19,2.2],[1,-23,1.8],[7,-17,2],[-9,-14,1.4]])oval(x+a*s,y+b*s,r*s,r*.7*s,"#fff0c7",-.1);
+  }
+  function trunk(x,base,w,height,far=false,lean=0){
+    const top=base-height,colors=far?[[0,"#22493c"],[.5,"#527259"],[1,"#29493e"]]:[[0,"#342b24"],[.28,"#725031"],[.49,"#9b7544"],[.72,"#523c27"],[1,"#263b2a"]];
+    ctx.beginPath();ctx.moveTo(x-w*.68,base);ctx.bezierCurveTo(x-w*.32,base-height*.2,x+lean-w*.32,top+height*.15,x+lean-w*.21,top);
+    ctx.lineTo(x+lean+w*.25,top);ctx.bezierCurveTo(x+lean+w*.3,top+height*.3,x+w*.35,base-height*.13,x+w*.72,base);ctx.quadraticCurveTo(x,base+8,x-w*.68,base);
+    ctx.fillStyle=linear(x-w,0,x+w,0,colors);ctx.fill();
+    if(!far){
+      for(let j=0;j<12;j++){const a=between(-.28,.3)*w;line([[x+a,base-4],[x+a*.8+lean*.25,base-height*.26],[x+a*.95+lean*.68,base-height*.7],[x+a*.65+lean,top]],pick(["#2e2e225e","#c49c5c55","#36292488"]),between(.8,2.6))}
+      for(let j=0;j<4;j++){let dx=between(-1,1)*w;poly([[x+dx*.18,base-w*.32],[x+dx*1.2,base+w*.15],[x+dx*.6,base+w*.1]],"#594530");}
+    }
+  }
+  function crown(x,y,r,far=false){
+    const colors=far?["#315e49","#397557","#5d8a60","#75976b"]:["#143c2d","#255b32","#3e7837","#679541","#94ad50","#c1c971"];
+    for(let j=0;j<45;j++){const a=between(0,Math.PI*2),d=between(0,r*.9),rx=between(r*.12,r*.34),u=x+Math.cos(a)*d,v=y+Math.sin(a)*d*.63;oval(u,v,rx,rx*between(.56,.84),pick(colors),between(-.4,.4))}
+    for(let j=0;j<(far?45:85);j++){const a=between(0,Math.PI*2),d=between(0,r),u=x+Math.cos(a)*d,v=y+Math.sin(a)*d*.65;leaf(u,v,between(4,12)*(far?.65:1),between(-2,2),pick(far?darkGreens:greens),false)}
+  }
+  function lantern(x,y,s){
+    ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+    glow(0,9,49,"rgba(255,193,84,.44)");
+    line([[0,-48],[0,-27]],"#251e16",3);
+    oval(0,-26,4,5,"#8c7452");poly([[-12,-19],[-6,-25],[6,-25],[12,-19]],linear(-12,-25,10,-19,[[0,"#b18c49"],[1,"#513827"]]),"#392c1e",1);
+    poly([[-9,-18],[9,-18],[12,15],[-12,15]],linear(-9,-17,11,12,[[0,"#d8923f"],[.45,"#ffe4a0"],[.65,"#fff4bc"],[1,"#bb7730"]]),"#4d3827",2.1);
+    oval(0,5,4,8,"#fff8ca");line([[0,-18],[0,15]],"#71502b",1.3);line([[-10,-18],[-12,15],[12,15],[10,-18]],"#9a6d36",2);
+    poly([[-13,15],[13,15],[9,20],[-9,20]],linear(-13,15,13,20,[[0,"#c19b57"],[1,"#5d4028"]]),"#392e20",1);ctx.restore();
+  }
+  function cottage(x,y,s){
+    ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+    poly([[-7,0],[60,-40],[104,-10],[104,78],[-7,78]],linear(0,0,104,50,[[0,"#b68a49"],[.5,"#785035"],[1,"#493a2b"]]),"#42341f",1.5);
+    for(let j=0;j<8;j++)line([[-6,4+j*10],[104,4+j*10]],"#473820aa",1.5);
+    poly([[-16,6],[53,-57],[113,-9],[104,2],[53,-41],[-7,15]],linear(12,-50,100,12,[[0,"#936238"],[.5,"#62422b"],[1,"#362d24"]]),"#352d23",2);
+    for(let j=1;j<6;j++)line([[53-j*10,-57+j*10],[53+j*10,-57+j*8]],"#b28b4d77",1.2);
+    glow(52,33,38,"rgba(255,180,68,.35)");
+    ctx.beginPath();ctx.moveTo(33,57);ctx.lineTo(33,28);ctx.quadraticCurveTo(52,-6,71,28);ctx.lineTo(71,57);ctx.closePath();ctx.fillStyle=linear(33,16,71,57,[[0,"#fff1aa"],[.65,"#f1b253"],[1,"#e18138"]]);ctx.fill();ctx.strokeStyle="#382a1d";ctx.lineWidth=3;ctx.stroke();line([[52,12],[52,57]],"#6f4927",2.5);line([[33,36],[71,36]],"#6f4927",2.5);
+    ctx.restore();
+  }
+  function fence(x1,y1,x2,y2,num){
+    for(let k=0;k<2;k++)line([[x1,y1-11-k*13],[x2,y2-11-k*13]],"#65472d",6);
+    for(let j=0;j<=num;j++){let t=j/num,x=x1+(x2-x1)*t,y=y1+(y2-y1)*t;poly([[x-4,y+4],[x-4,y-34],[x,y-39],[x+5,y-33],[x+5,y+4]],linear(x-4,y,x+5,y,[[0,"#b28a4f"],[.55,"#775336"],[1,"#4a3829"]]),"#4c3928",.7);line([[x-2,y-28],[x-2,y]],"#d0a97888",1);}
+  }
+  function barrel(x,y,s){
+    ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+    oval(0,2,27,8,"#122b2177");ctx.beginPath();ctx.moveTo(-25,-51);ctx.quadraticCurveTo(-30,-23,-21,0);ctx.quadraticCurveTo(0,8,21,0);ctx.quadraticCurveTo(30,-23,25,-51);ctx.closePath();
+    ctx.fillStyle=linear(-26,-20,26,-20,[[0,"#3d3025"],[.24,"#9e7041"],[.48,"#bc8950"],[.78,"#795032"],[1,"#3a3025"]]);ctx.fill();
+    for(let j=-2;j<=2;j++)line([[j*9,-49],[j*10,-25],[j*8,0]],"#48372599",1.2);
+    for(let yy of [-39,-12]){ctx.beginPath();ctx.moveTo(-25,yy);ctx.quadraticCurveTo(0,yy+9,25,yy);ctx.strokeStyle="#4e493a";ctx.lineWidth=4;ctx.stroke();ctx.strokeStyle="#a7a084";ctx.lineWidth=1;ctx.stroke()}
+    oval(0,-51,26,8,"#aa8753");oval(0,-51,22,5.5,"#312d20");
+    for(let j=0;j<16;j++)flower(between(-20,20),-50,between(7,13),pick([["#b48cdb","#dbbee8"],["#aa77d2","#f1c4f7"],["#809ee4","#b9ceff"]]));
+    for(let j=0;j<6;j++)leaf(between(-20,20),-49,between(10,23),between(-1.5,1.5),pick(greens));
+    ctx.restore();
+  }
+  function cat(x,y,s){
+    ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+    oval(0,1,38,6,"#12271999");
+    ctx.beginPath();ctx.moveTo(-16,-8);ctx.bezierCurveTo(-52,-2,-50,-34,-34,-34);ctx.bezierCurveTo(-29,-34,-29,-27,-35,-27);ctx.bezierCurveTo(-43,-28,-43,-12,-16,-14);ctx.closePath();ctx.fillStyle="#131a18";ctx.fill();
+    oval(-8,-16,26,14,linear(-24,-28,8,-4,[[0,"#414748"],[.35,"#202728"],[1,"#101617"]]),-.09);
+    oval(10,-7,13,6,"#13191a");oval(21,-8,9,5,"#111718");
+    poly([[5,-34],[4,-54],[17,-43]],"#171d1f");poly([[24,-43],[37,-54],[35,-31]],"#171d1f");
+    oval(20,-34,17,15,linear(9,-50,27,-18,[[0,"#4b5152"],[.42,"#252b2d"],[1,"#101718"]]));
+    poly([[7,-43],[7,-50],[14,-43]],"#846569");poly([[29,-44],[34,-50],[32,-42]],"#846569");
+    for(let xx of [13,27]){oval(xx,-35,4.2,3,"#cee66d");oval(xx,-35,1.12,2.45,"#121714");oval(xx-1,-36,1,.75,"#fff6c9")}
+    oval(20,-29,2.2,1.3,"#bb8d83");line([[17,-26],[20,-25],[23,-26]],"#929995",.7);
+    for(const side of [-1,1])for(let j=0;j<2;j++)line([[20+side*7,-27+j*2],[20+side*20,-30+j*7]],"#c2c6bd88",.65);
+    ctx.restore();
+  }
+  function* draw(w,h,dpr){
+    seed=82191;
+    W=w/h*H;
+    surface.width=Math.round(w*dpr);surface.height=Math.round(h*dpr);
+    ctx.setTransform(surface.width/W,0,0,surface.height/H,0,0);
+    const center=W/2,span=Math.min(W,650);
+    const left=center-span/2,right=center+span/2;
+
+    // Atmospheric depth: teal forest, golden clearing and distant trunks.
+    ctx.fillStyle=linear(0,0,0,H,[[0,"#12382f"],[.19,"#497969"],[.38,"#9cac67"],[.57,"#677b40"],[1,"#304831"]]);ctx.fillRect(0,0,W,H);
+    glow(center*.83,147,Math.max(170,W*.5),"rgba(255,235,157,.6)");
+    for(let j=0;j<Math.ceil(W/22)+3;j++){
+      yield;
+      const x=j*22+between(-8,8),base=between(320,410),height=between(260,440);trunk(x,base,between(9,23),height,true,between(-16,16));crown(x,base-height+38,between(35,65),true);
+    }
+    for(let j=0;j<Math.ceil(W/35)+2;j++){
+      yield;
+      const x=j*35+between(-10,10);crown(x,between(205,310),between(26,54),true);
+    }
+    // Sun shafts behind the near trees.
+    ctx.save();ctx.globalCompositeOperation="screen";
+    for(let j=0;j<5;j++){const x=center-span*.23+j*17;poly([[x,0],[x+8,0],[x+155+j*12,480],[x+65+j*7,480]],linear(x,0,x+100,480,[[0,"rgba(253,224,139,.14)"],[1,"rgba(253,224,139,0)"]]));}
+    ctx.restore();
+    // The sloping garden floor.
+    ctx.fillStyle=linear(0,288,0,H,[[0,"#789452"],[.23,"#557a39"],[.65,"#415f34"],[1,"#203e2b"]]);ctx.fillRect(0,340,W,H-340);
+    for(let j=0;j<Math.min(4000,Math.ceil(W*4));j++){
+      if(j%16===0)yield;
+      const x=between(0,W),y=between(330,H),s=(y-300)/600;
+      oval(x,y,between(.7,3.8)*(s+.2),between(.5,1.6),pick(["#a4b66966","#183d2b55","#cfbd7755","#5b873e88"]));
+    }
+    // A curved cobblestone track expands towards the foreground.
+    const pathX=y=>center+span*(.11*Math.sin((y-310)/155)-.075*Math.sin(y/195));
+    const pathR=y=>span*(.065+.15*Math.pow(Math.max(0,(y-310)/590),1.5));
+    const path=[];
+    for(let y=310;y<=930;y+=14)path.push([pathX(y)-pathR(y),y]);
+    for(let y=930;y>=310;y-=14)path.push([pathX(y)+pathR(y),y]);
+    poly(path,"#403e2c");poly(path.map(([x,y])=>[pathX(y)+(x-pathX(y))*.91,y]),linear(0,310,0,900,[[0,"#8c8863"],[1,"#6b624c"]]));
+    for(let row=0,y=319;y<940;row++){
+      yield;
+      const perspective=.36+(y-310)/800,ry=9*perspective,rx=20*perspective,rad=pathR(y);
+      for(let x=pathX(y)-rad+rx*.45+(row%2)*rx*.6;x<pathX(y)+rad-rx*.35;x+=rx*1.65)stone(x+between(-2,2),y+between(-2,2),rx*between(.73,.92),ry*between(.72,.94),between(-.2,.2));
+      y+=Math.max(7,ry*1.65);
+    }
+    // Scatter fine grass blades, clover, and golden highlights across the clearing.
+    for(let j=0;j<Math.min(2400,Math.ceil(W*4.8));j++){
+      if(j%16===0)yield;
+      const y=between(338,904),x=between(0,W),perspective=.28+(y-330)/600;
+      if(Math.abs(x-pathX(y))<pathR(y)+3)continue;
+      const size=between(2.5,10)*perspective,angle=between(-.65,.65);
+      ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+angle*size*.15,y-size*.6,x+angle*size,y-size);
+      ctx.strokeStyle=pick(["#223f2666","#9dbd5a99","#7da84d99","#c7c76c77","#345e2eaa"]);ctx.lineWidth=between(.5,1.2);ctx.stroke();
+      if(j%9===0)for(let k=0;k<3;k++)oval(x+Math.cos(k*2.1)*size*.35,y+Math.sin(k*2.1)*size*.22,size*.24,size*.17,"#789e49aa",k);
+    }
+    // Low green beds hug the path rather than interrupting the actual game fields.
+    for(let j=0;j<34;j++){
+      yield;
+      const y=between(343,890),side=j%2?-1:1,x=pathX(y)+side*(pathR(y)+between(10,32));
+      if(rand()<.6)shrub(x,y,between(8,19)*(.55+y/1000),true);
+      else {stone(x,y,between(4,9),between(2,4));moss(x,y,5,2)}
+    }
+    // Little woodland cottage and weathered fence along the distant clearing.
+    cottage(left-12,234,.9);fence(left+47,350,center-span*.13,328,4);
+    fence(center+span*.15,326,right-12,366,4);
+    // Tall foreground trunks and layered canopy frame the game.
+    for(const [x,base,width,height,lean] of [[left-12,455,62,560,18],[right+9,410,54,500,-16],[left-30,690,73,660,10],[right+32,660,76,690,-12]]){
+      trunk(x,base,width,height,false,lean);
+    }
+    for(let j=0;j<Math.ceil(W/60)+2;j++){yield;crown(j*60-20,between(-18,32),between(53,91));}
+    // Hanging ivy and lanterns around the header.
+    for(const x of [left+18,right-20,left+span*.29,right-span*.22]){
+      const len=between(50,112);line([[x,0],[x+12,len*.45],[x-4,len]],"#6d8b3d",1.6);
+      for(let j=0;j<8;j++){const y=j*len/8,xx=x+8*Math.sin(y/20);leaf(xx,y,between(10,19),j%2?-1.45:1.45,pick(greens));}
+    }
+    lantern(left+20,134,.83);lantern(right-19,126,.72);
+    // Natural border planting, wildflowers and mossy rocks.
+    for(let j=0;j<85;j++){
+      yield;
+      const y=between(370,866),side=j%2?1:-1,edge=center+side*(span*.29+between(0,span*.22)),s=between(13,34)*(0.7+(y-350)/800);
+      if(rand()<.3)stone(edge,y,s*.77,s*.3,between(-.2,.2));if(j%7===0)fern(edge,y,s*1.3);else shrub(edge,y,s,j%3!==0);
+    }
+    for(let j=0;j<64;j++){
+      yield;
+      const y=between(330,877),side=j%2?1:-1,x=center+side*(span*.36+between(0,span*.16));
+      flower(x,y,between(3,6.6),pick([["#d6b4f3","#b086d2"],["#ffe5b1","#fff0d0"],["#d48aab","#efb4c8"],["#e9c05c","#f8dc81"]]));
+    }
+    barrel(left+9,407,.75);barrel(right-9,468,.82);
+    mushroom(left+16,640,.72);mushroom(right-14,682,.84);
+    // Show a cozy foreground at the bottom of the game, including Kohaku.
+    for(const x of [left+12,right-12,left+span*.13,right-span*.13]){
+      stone(x,H-30,between(18,28),between(7,13),between(-.2,.2));fern(x,H-5,between(31,53));shrub(x+between(-8,8),H+7,between(42,64));
+    }
+    mushroom(left+18,H-10,1.22);mushroom(left+41,H-7,.72);mushroom(right-18,H-14,1.35);mushroom(right-39,H-5,.85);
+    const catX=left+span*.205;
+    stone(catX,H-8,39,10,-.03);cat(catX,H-10,Math.min(1.05,span/400));
+    // Small flecks of sunlight, then a gentle edge vignette.
+    for(let j=0;j<36;j++){
+      yield;
+      const x=between(0,W),y=between(100,795);glow(x,y,between(5,10),"rgba(255,234,142,.17)");oval(x,y,between(.5,1.5),between(.6,1.5),"#f4dfa58a");
+    }
+    const vignette=ctx.createRadialGradient(center,410,span*.18,center,410,Math.max(H*.74,W*.6));
+    vignette.addColorStop(0,"rgba(14,34,20,0)");vignette.addColorStop(1,"rgba(7,24,19,.32)");ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);
+  }
+  // Do not spend startup time drawing a forest hidden by the splash screen.
+  // Paint in small time slices on a separate canvas; keep the last scene visible
+  // during a resize, and never make the game wait for decorative artwork.
+  let resizeTimer,job=null,renderedKey="",jobEpoch=0;
+  const splash=e("splashScreen"),nameMenu=e("nameOverlay");
+  const queueSlice=fn=>setTimeout(fn,0);
+  function scheduleScene(){
+    clearTimeout(resizeTimer);
+    if(splash.hidden===false||document.hidden)return;
+    // Ignore keyboard-driven reflows while entering a name.
+    if(!nameMenu.hidden&&document.activeElement===e("playerNameInput")&&job)return;
+    const w=Math.max(1,window.innerWidth),h=Math.max(1,window.innerHeight);
+    const dpr=Math.min(window.devicePixelRatio||1,1.5,Math.sqrt(3000000/(w*h)));
+    const key=w+"x"+h+"@"+dpr;
+    if(key===renderedKey){if(job){jobEpoch++;job=null}return}
+    if(job?.key===key)return;
+    const epoch=++jobEpoch,iterator=draw(w,h,dpr);
+    job={key,epoch};
+    const step=()=>{
+      if(epoch!==jobEpoch)return;
+      if(document.hidden||!splash.hidden){job=null;return}
+      try{
+        const deadline=performance.now()+6;
+        let result;
+        do{result=iterator.next()}while(!result.done&&performance.now()<deadline);
+        if(!result.done){queueSlice(step);return}
+        const output=canvas.getContext("2d",{alpha:false});
+        if(output){canvas.width=surface.width;canvas.height=surface.height;output.drawImage(surface,0,0);canvas.classList.add("scene-ready");renderedKey=key}
+        job=null;
+      }catch(err){job=null;console.warn("Beans background could not be drawn.",err)}
+    };
+    queueSlice(step);
+  }
+  const sceneChanged=()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(scheduleScene,180)};
+  new MutationObserver(()=>{
+    if(splash.hidden)scheduleScene();
+    else if(job){jobEpoch++;job=null}
+  }).observe(splash,{attributes:true,attributeFilter:["hidden"]});
+  new MutationObserver(()=>{if(nameMenu.hidden)sceneChanged()}).observe(nameMenu,{attributes:true,attributeFilter:["hidden"]});
+  window.addEventListener("resize",sceneChanged,{passive:true});
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)scheduleScene()});
+  window.addEventListener("pageshow",scheduleScene);
+  if(splash.hidden)scheduleScene();
+})()}catch(err){console.warn("Beans background unavailable.",err)};try{(()=>{const t=e("catCanvas"),n=t.getContext("2d");if(!n)return;t.width=180,t.height=125,n.scale(2,2);const a=(e,t,a,l,i,r=0)=>{n.beginPath(),n.ellipse(e,t,a,l,r,0,2*Math.PI),n.fillStyle=i,n.fill()},l=(e,t)=>{n.beginPath(),n.moveTo(...e[0]),e.slice(1).forEach(e=>n.lineTo(...e)),n.closePath(),n.fillStyle=t,n.fill()};a(48,54,30,6,"#09180c66"),n.save(),n.beginPath(),n.moveTo(33,47.5),n.bezierCurveTo(-9,49.5,-2,8,19,19),n.bezierCurveTo(23,22,19,28,15,25),n.bezierCurveTo(5,18,1,43,33,40.5),n.closePath(),n.fillStyle="#000000",n.fill(),n.restore(),a(39,42,22,14,"#202825",-.1),a(52,49,13,6,"#121a16");let i=n.createLinearGradient(40,7,63,36);i.addColorStop(0,"#414c45"),i.addColorStop(1,"#101814"),a(60,23,15,15,i),l([[47,16],[46,1],[57,10]],"#202825"),l([[65,10],[77,1],[73,23]],"#202825"),l([[49,11],[49,5],[54,12]],"#98736c"),l([[68,12],[74,5],[71,14]],"#98736c"),a(54,22,3.7,2.8,"#a9d96b"),a(66,22,3.7,2.8,"#a9d96b"),a(54,22,1,2.5,"#151b14"),a(66,22,1,2.5,"#151b14"),a(60,28,2,1.3,"#b98a83"),n.strokeStyle="#7f8b80",n.lineWidth=.5,n.beginPath(),n.moveTo(54,30),n.lineTo(40,27),n.moveTo(54,32),n.lineTo(40,34),n.moveTo(66,30),n.lineTo(80,27),n.moveTo(66,32),n.lineTo(80,34),n.stroke()})()}catch(err){console.warn("Kohaku canvas unavailable.",err)};const t=(()=>{
+  // Mobile-safe Web Audio: unlock from a real tap and resume after interruptions.
+  let audio=null,muted=false,started=false,mutedAt=0,unlocking=false;
+  const active=new Set(),pending=[];
+  const stopAll=()=>{
+    pending.length=0;
+    for(const node of active){try{node.stop()}catch(_){}}
+    active.clear();
+  };
+  const playNote=note=>{
+    if(muted||document.hidden||!audio||audio.state!=="running")return;
+    const [frequency,duration,type,volume,delay]=note;
+    try{
+      const oscillator=audio.createOscillator(),gain=audio.createGain(),at=audio.currentTime+delay;
+      oscillator.type=type;oscillator.frequency.value=frequency;
+      gain.gain.setValueAtTime(.001,at);
+      gain.gain.exponentialRampToValueAtTime(volume*3,at+.012);
+      gain.gain.exponentialRampToValueAtTime(.001,at+duration);
+      oscillator.connect(gain);gain.connect(audio.destination);
+      active.add(oscillator);
+      oscillator.onended=()=>{active.delete(oscillator);try{oscillator.disconnect();gain.disconnect()}catch(_){}};
+      oscillator.start(at);oscillator.stop(at+duration+.02);
+    }catch(_){}
+  };
+  const flush=()=>{
+    if(muted||document.hidden||audio?.state!=="running")return;
+    const now=Date.now(),notes=pending.splice(0);
+    for(const note of notes)if(now-note.queued<2000&&note.queued>=mutedAt)playNote(note.args);
+  };
+  const unlock=()=>{
+    if(!started||muted||document.hidden)return;
+    try{
+      const Context=window.AudioContext||window.webkitAudioContext;
+      if(!Context)return;
+      if(!audio||audio.state==="closed"){
+        audio=new Context();
+        const context=audio;
+        context.onstatechange=()=>{
+          if(audio!==context)return;
+          if(context.state==="running"){unlocking=false;flush()}
+          else if(context.state==="closed"){unlocking=false;stopAll()}
+        };
+      }
+      if(audio.state==="running"){unlocking=false;flush();return}
+      // Safari may require a buffer source to start inside the same user gesture.
+      if(!unlocking){
+        unlocking=true;
+        try{
+          const source=audio.createBufferSource();
+          source.buffer=audio.createBuffer(1,1,audio.sampleRate||44100);
+          source.connect(audio.destination);source.onended=()=>{try{source.disconnect()}catch(_){}};
+          source.start(0);
+        }catch(_){}
+      }
+      const context=audio;
+      // Retry on each real tap, even if a previous resume is still pending.
+      const promise=context.resume();
+      if(promise&&typeof promise.then==="function"){
+        promise.then(()=>{if(audio===context){unlocking=false;flush()}}).catch(()=>{if(audio===context)unlocking=false});
+      }else flush();
+    }catch(_){unlocking=false}
+  };
+  const note=(hz,duration,type="sine",volume=.09,delay=0)=>{
+    if(muted||!started||document.hidden)return;
+    const args=[hz,duration,type,volume,delay];
+    if(audio?.state==="running"){flush();playNote(args);return}
+    // Do not lose the first sound while the phone is unlocking audio.
+    const now=Date.now();
+    while(pending.length&&(now-pending[0].queued>=2000||pending.length>=40))pending.shift();
+    pending.push({args,queued:now});
+    unlock();
+  };
+  const init=()=>{started=true;unlock()};
+  // Pointer-up/touch-end/click are activation events on iPhone and iPad.
+  for(const event of ["pointerup","touchend","click","keydown"]){
+    document.addEventListener(event,()=>{if(started&&!muted)unlock()},true);
+  }
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden){stopAll();unlocking=false}
+    else if(started&&!muted)unlock();
+  });
+  window.addEventListener("pagehide",()=>{stopAll();unlocking=false});
+  window.addEventListener("pageshow",()=>{if(started&&!muted)unlock()});
+  return {
+    init,
+    plant:()=>{note(260,.12,"sine",.12);note(390,.18,"triangle",.09,.07)},
+    harvest:()=>[660,880,1100,880].forEach((hz,j)=>note(hz,.22,"sine",.09,.075*j)),
+    trade:()=>{note(440,.13,"triangle",.1);note(620,.16,"triangle",.1,.13)},
+    draw:()=>{note(320,.07,"triangle",.07);note(480,.06,"sine",.045,.045)},
+    victory:()=>[523,659,784,1047,784,1047].forEach((hz,j)=>note(hz,.32,"sine",.11,.17*j)),
+    shuffle:()=>{for(let j=0;j<6;j++)note(180+240*Math.random(),.065,"triangle",.035,.075*j);note(520,.08,"triangle",.06,.48)},
+    playClick:()=>note(660,.05,"square",.035),
+    click:()=>note(660,.05,"square",.035),
+    toggle:()=>{muted=!muted;if(muted){mutedAt=Date.now();stopAll()}else{init();note(660,.07,"triangle",.065)}return muted}
+  };
+})(),toggleSound=()=>{e("soundToggle").textContent=t.toggle()?"🔇":"🔊"};
+document.addEventListener("click",event=>{
+  const button=event.target.closest?.("button");
+  if(button&&!button.disabled&&!button.classList.contains("splash-play")&&button.id!=="soundToggle"&&!button.hasAttribute("data-fast-tap")&&button.getAttribute("onclick")!=="confirmNewGame()")t.click();
+},true);
+const n={"Coffee Bean":{c:24,s:[4,7,10,12],p:[1,2,3,4],u:"https://i.ibb.co/YFwXSGc7/E9414774-2-F5-B-4732-81-E3-1-EC94538-B442.png",col:"#daa572"},"Wax Bean":{c:22,s:[4,6,9,11],p:[1,2,3,4],u:"https://i.ibb.co/bRy87sdD/4-A8615-F0-7-B4-F-42-B4-ACAC-0-C9-B03-D80-FB7.png",col:"#f8da79"},"Blue Bean":{c:20,s:[4,6,8,10],p:[1,2,3,4],u:"https://i.ibb.co/NnSmvhVf/16482-F60-785-E-4841-946-E-703586196011.png",col:"#a2d6f3"},"Chili Bean":{c:18,s:[3,6,8,9],p:[1,2,3,4],u:"https://i.ibb.co/Ldp3YwZ3/702-E316-A-A5-AC-41-F3-A11-B-EEC6-B1-C763-EF.png",col:"#f4a080"},"Stink Bean":{c:16,s:[3,5,7,8],p:[1,2,3,4],u:"https://i.ibb.co/Z62BY6jr/5488101-F-D893-440-A-811-F-407-C5834-DFD5.png",col:"#d5b49a"},"Green Bean":{c:14,s:[3,5,6,7],p:[1,2,3,4],u:"https://i.ibb.co/QFkDWwC3/41-CAD954-5-CAB-4-AF9-BE95-58993-E9-CA672.png",col:"#b7dd89"},"Soy Bean":{c:12,s:[2,4,6,7],p:[1,2,3,4],u:"https://i.ibb.co/27vkNzHn/220-C066-B-E956-4-C25-81-EC-7527-BF3-FF4-F9.png",col:"#e9d597"},"Black-eyed Bean":{c:10,s:[2,4,5,6],p:[1,2,3,4],u:"https://i.ibb.co/ccRMMV5b/1-C1-ABCC3-6-D5C-41-AB-9-FB7-E6-E103-CF93-AF.png",col:"#e0dce1"},"Red Bean":{c:8,s:[2,3,4,5],p:[1,2,3,4],u:"https://i.ibb.co/B59vRjfW/5592007-F-C78-E-4-C0-A-9612-A1-EC25-A9-BA63.png",col:"#ffaa9b"},"Garden Bean":{c:6,s:[2,3],p:[2,3],u:"https://i.ibb.co/sJsdRRGg/EFB70-E26-E6-B4-44-D7-B5-BA-EAC87772-A91-E.png",col:"#b9d686"},"Cocoa Bean":{c:4,s:[2,3,4],p:[2,3,4],u:"https://i.ibb.co/0pxqkdnB/70-AD613-E-3-D11-43-FC-A4-B8-4971-AE7-D6659.png",col:"#d4a177"}},a=Object.keys(n),l=30,i=.90;const BOT_MATCH_CHANCE=.75;
+/* AI draws match either planted field 75% of the time when both match and non-match cards are available. */
+const botDrawIndex=(deck,fields,fromEnd=false)=>{
+  if(!deck.length)return -1;
+  const types=new Set(fields.filter(field=>field.b).map(field=>field.b));
+  if(!types.size)return fromEnd?deck.length-1:0;
+  const wantMatch=Math.random()<BOT_MATCH_CHANCE;
+  for(let j=0;j<deck.length;j++){const index=fromEnd?deck.length-1-j:j;if(types.has(deck[index])===wantMatch)return index}
+  return fromEnd?deck.length-1:0;
+};
+let r,o,robin,morgan,d="You",c=[],s=[],f=[],h=[],u=0,b=!1,p=!1,v="You",g=!1,m=null,y=0,planted=0;let handRenderKey=null,mpDealVersion=-1,handDealPending=false,openingDealScheduled=false,openingDealEpoch=0;
+const prepareOpeningDeal=()=>{openingDealEpoch++;handDealPending=true;openingDealScheduled=false;handRenderKey=null;e("hand").innerHTML="";e("handCount").textContent="0 CARDS"},
+openingMenusClosed=()=>e("splashScreen").hidden&&e("nameOverlay").hidden&&(!mpActive||e("multiplayerOverlay").hidden),
+scheduleOpeningDeal=()=>{
+  if(!handDealPending||openingDealScheduled||!openingMenusClosed())return;
+  openingDealScheduled=true;
+  const epoch=openingDealEpoch,version=y,frame=fn=>window.requestAnimationFrame?window.requestAnimationFrame(fn):setTimeout(fn,16);
+  let finished=false,watchdog;
+  const reveal=()=>{
+    if(finished)return;finished=true;clearTimeout(watchdog);
+    if(epoch!==openingDealEpoch||version!==y)return;
+    openingDealScheduled=false;if(!openingMenusClosed())return;
+    handDealPending=false;Y("deal");k();
+  };
+  watchdog=setTimeout(reveal,400);
+  frame(()=>frame(()=>setTimeout(reveal,120)));
+};
+
+const plantingFlights=new Set(),clearPlantFlights=()=>{for(const flight of [...plantingFlights])flight()},capturePlantFlight=()=>{if(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)return null;const card=e("hand").querySelector?.(".card.first");if(!card)return null;const rect=card.getBoundingClientRect();if(!rect.width||!rect.height)return null;return {card:card.cloneNode(true),rect}},playPlantFlight=(flight,index,wasEmpty)=>{if(!flight)return;const field=e("field"+(index+1)),art=field.querySelector(".player-field-art");if(!art)return;const target=art.getBoundingClientRect(),{card,rect}=flight;if(!target.width||!target.height)return;card.className="plant-flight";card.removeAttribute("style");card.setAttribute("aria-hidden","true");Object.assign(card.style,{left:rect.left+"px",top:rect.top+"px",width:rect.width+"px",height:rect.height+"px"});card.style.setProperty("--plant-x",(target.left-rect.left)+"px");card.style.setProperty("--plant-y",(target.top-rect.top)+"px");card.style.setProperty("--plant-sx",String(target.width/rect.width));card.style.setProperty("--plant-sy",String(target.height/rect.height));let timer,finished=false;const done=()=>{if(finished)return;finished=true;clearTimeout(timer);card.remove();if(wasEmpty)field.classList.remove("plant-arriving");plantingFlights.delete(done)};plantingFlights.add(done);if(wasEmpty)field.classList.add("plant-arriving");card.addEventListener("animationend",done,{once:true});card.addEventListener("animationcancel",done,{once:true});document.body.appendChild(card);timer=setTimeout(done,540)};
+let playerCount=3;const seatKeys=["Alex","Jamie","Robin","Morgan"],selectPlayerCount=count=>{if(count!==3&&count!==5)return;playerCount=count;e("choose3").setAttribute("aria-pressed",String(count===3));e("choose5").setAttribute("aria-pressed",String(count===5))},applySeatLayout=(count,labels=seatKeys)=>{const select=e("tradeOpponent"),previous=select.value;select.replaceChildren();seatKeys.forEach((key,j)=>{const node=e("opponentName"+key);node.closest(".opponent-player").hidden=j>=count-1;if(j<count-1){node.textContent=labels[j]||key;const opt=document.createElement("option");opt.value=key.toLowerCase();opt.textContent=node.textContent;select.appendChild(opt)}});if([...select.options].some(opt=>opt.value===previous))select.value=previous;},soloOpponents=()=>[{id:"alex",name:"Alex",player:r},{id:"jamie",name:"Jamie",player:o},{id:"robin",name:"Robin",player:robin},{id:"morgan",name:"Morgan",player:morgan}].slice(0,playerCount-1),C=()=>[{b:null,c:0},{b:null,c:0}],E=()=>({coins:0,hand:[],fields:C(),traded:!1}),T=(e,t)=>{if(!e||!n[e]||t<=0)return 0;let a=0;return n[e].s.forEach((l,i)=>{t>=l&&(a=n[e].p[i])}),a},B=()=>{let e=[];return a.forEach(t=>{for(let a=0;a<n[t].c;a++)e.push(t)}),e},A=()=>{for(let e=c.length-1;e>0;e--){let t=Math.floor(Math.random()*(e+1));[c[e],c[t]]=[c[t],c[e]]}},x=()=>{!c.length&&s.length&&(c=s.slice(),s=[],A(),t.shuffle())},w=()=>(x(),c.shift()||null),botDraw=player=>{x();const index=botDrawIndex(c,player.fields);return index<0?null:c.splice(index,1)[0]},S=()=>{if(x(),!c.length)return null;if(Math.random()>=i)return w();let e=h.filter(e=>e.b&&c.includes(e.b));if(!e.length)return w();e.sort((e,t)=>t.c-e.c);let t=c.indexOf(e[0].b);return c.splice(t,1)[0]},M=(bean,cls="")=>beanMarkup(bean,cls),Y=(mode="none",drawCount=0)=>{if(handDealPending&&mode!=="deal")return;const key=JSON.stringify(f);if(mode==="none"&&key===handRenderKey)return;handRenderKey=key;const start=mode==="deal"?0:mode==="draw"?Math.max(0,f.length-drawCount):f.length;e("hand").innerHTML=f.map((bean,index)=>{const anim=index>=start?(mode==="deal"?" deal-in":" draw-in"):"",delay=anim?' style="animation-delay:'+((index-start)*(mode==="deal"?155:115))+'ms"':"";return '<div class="card'+(index===0?" first":"")+anim+'"'+delay+'>'+M(bean)+'</div>'}).join("");e("handCount").textContent=f.length+" CARDS"},R=()=>{h.forEach((t,n)=>{let a=T(t.b,t.c);e("fieldTitle"+(n+1)).textContent=t.b?t.b+" ×"+t.c:"Field "+(n+1),(()=>{const node=e("field"+(n+1)),key=(t.b||"")+"|"+t.c;if(node.dataset.fieldKey===key)return;node.dataset.fieldKey=key;node.innerHTML=t.b?`<span class="player-field-art${t.c>1?" stacked":""}${t.c>2?" deep":""}">${M(t.b,"player-field-card")}</span>`:'<div class="empty">Empty field</div>'})();let l=e("harvest"+n);l.disabled=!t.c||p||b||handDealPending||"You"!==v,l.textContent=t.b?"Harvest • "+a+" coins":"Harvest"}),e("coins").textContent=u},F=(t,a)=>{t.fields.forEach((t,l)=>{e(a+"Field"+(l+1)).innerHTML=t.b?`<span style="color:${n[t.b].col}">${t.b.replace(" Bean","")} ×${t.c}</span>`:'<span class="empty">Empty</span>'}),e(a+"Coins").textContent=t.coins},O=t=>{e("status").textContent=t;queueMicrotask(saveSolo)},k=()=>{e("turnBanner").textContent=b?"🏆 GAME OVER":"You"===v?"✦ "+("You"===d?"YOUR TURN":d.toUpperCase()+"'S TURN")+" ✦":"✦ "+v.toUpperCase()+"'S TURN ✦";let t=b||p||handDealPending||"You"!==v;refreshPlantLabel(),e("tradeButton").disabled=t||g||!f.length,e("endTurnButton").disabled=t||planted<1,R()},startBeans=()=>{if(e("splashScreen").hidden)return;t.init(),t.playClick(),startNewGame(),e("splashScreen").hidden=!0;queueMicrotask(saveSolo);if(!e("nameOverlay").hidden)e("playerNameInput").focus({preventScroll:true});scheduleOpeningDeal()},submitPlayerName=()=>{let name=e("playerNameInput").value.trim();if(!name)return;d=name,e("nameOverlay").hidden=!0,scheduleOpeningDeal(),e("playerNameLabel").textContent="You"===d?"YOUR PLAYING AREA":d.toUpperCase(),e("handTitle").textContent="You"===d?"YOUR HAND":d.toUpperCase()+"'S HAND",k(),O("Welcome, "+d+"! A beautiful day to grow some beans.")},openMultiplayer=()=>{mpUpdateCount();e("multiplayerOverlay").hidden=false;if(mpActive&&!mpLost)mpStatus("Connected! Leave Room to return to solo play.")},closeMultiplayer=()=>{e("multiplayerOverlay").hidden=!0;scheduleOpeningDeal()},closeGuide=()=>{e("guideOverlay").hidden=true;e("rulesOverlay").hidden=true;e("multiplayerGuideOverlay").hidden=true},openRules=()=>{closeGuide();e("guideOverlay").hidden=false},openGameRules=()=>{closeGuide();e("rulesOverlay").hidden=false},openMultiplayerGuide=()=>{closeGuide();e("multiplayerGuideOverlay").hidden=false},openInstallInstructions=()=>e("installOverlay").hidden=!1,closeInstallInstructions=()=>e("installOverlay").hidden=!0,P=()=>{if(b)return!0;let n=u>=l?d:soloOpponents().find(x=>x.player.coins>=l)?.name||null;return!!n&&(b=!0,p=!1,closeTradePanel(),D(),t.victory(),e("victoryMessage").textContent=n+" reached 30 coins and won Beans!",e("victoryOverlay").hidden=!1,k(),O(n+" wins!"),!0)},openNewGamePrompt=()=>{if(mpActive){openMultiplayer();mpStatus("Leave the current room to start another game.");return}e("newGameOverlay").hidden=!1},closeNewGamePrompt=()=>e("newGameOverlay").hidden=!0,confirmNewGame=()=>{closeNewGamePrompt(),returnToStartMenu()},returnToStartMenu=()=>{forgetSolo();clearPlantHint();if(mpActive){startNewGame();return}if(mpMode)mpStop();clearPlantFlights();prepareOpeningDeal();y++;closeTradePanel();D();e("victoryOverlay").hidden=true;e("splashScreen").hidden=false},startNewGame=()=>{if(mpActive){e("victoryOverlay").hidden=true;openMultiplayer();return}clearPlantFlights();y++,b=!1,p=!1,g=!1,planted=0,v="You",m=null,e("victoryOverlay").hidden=!0,closeTradePanel(),D(),c=B(),A(),s=[],f=[],h=C(),u=0,r=E(),o=E(),robin=E(),morgan=E();applySeatLayout(playerCount);e("opponentsTitle").textContent="COMPUTER OPPONENTS";e("mpTradeNote").hidden=true;for(let e=0;e<5;e++){f.push(w());soloOpponents().forEach(x=>x.player.hand.push(w()))}warmBeanArt(f),t.shuffle(),prepareOpeningDeal(),scheduleOpeningDeal(),soloOpponents().forEach(x=>F(x.player,x.id)),k(),O("New game! Everyone starts with five cards.")};// Shared artwork queue: gameplay and animations never wait for network images.
+// One bounded load/retry sequence per bean, with normal browser caching.
+const beanAssets=new Map(),beanQueue=[];
+let beanLoads=0,beanPumpTimer=null;
+const BEAN_LIMIT=3,BEAN_TIMEOUT=7500,BEAN_ATTEMPTS=3;
+const beanState=bean=>{
+  if(!beanAssets.has(bean))beanAssets.set(bean,{status:"idle",attempt:0,priority:0,url:n[bean].u,image:null,failedAt:0,timer:null});
+  return beanAssets.get(bean);
+};
+const beanPlaceholder=(bean,cls="")=>`<span class="bean-image-fallback ${cls}" data-bean-slot="${bean}" data-bean-class="${cls}" role="img" aria-label="${bean}">${bean}</span>`;
+const beanImageMarkup=(bean,cls,asset)=>`<img class="${cls}" src="${asset.url}" alt="${bean}" draggable="false" decoding="async" onerror="retryBeanImage(this)">`;
+const beanMarkup=(bean,cls="")=>{
+  if(!n[bean])return "";
+  const asset=beanState(bean);
+  if(asset.status==="ready")return beanImageMarkup(bean,cls,asset);
+  queueBeanArt(bean,2);
+  return beanPlaceholder(bean,cls);
+};
+function beanPumpSoon(){
+  if(beanPumpTimer!==null)return;
+  beanPumpTimer=setTimeout(()=>{beanPumpTimer=null;pumpBeanArt()},0);
+}
+function queueBeanArt(bean,priority=1){
+  if(!n[bean])return;
+  const asset=beanState(bean);
+  if(asset.status==="failed"&&Date.now()-asset.failedAt>=30000){asset.status="idle";asset.attempt=0}
+  asset.priority=Math.max(asset.priority,priority);
+  if(asset.status==="idle"){asset.status="queued";beanQueue.push(bean)}
+  if(asset.status==="queued")beanPumpSoon();
+}
+function warmBeanArt(hand){for(const bean of new Set(hand))queueBeanArt(bean,1)}
+function fillBeanSlots(bean,asset){
+  for(const slot of document.querySelectorAll('[data-bean-slot]')){
+    if(slot.dataset.beanSlot!==bean)continue;
+    const img=document.createElement("img");
+    img.className=slot.dataset.beanClass||"";
+    img.alt=bean;img.draggable=false;img.decoding="async";
+    img.addEventListener("error",()=>retryBeanImage(img),{once:true});
+    img.src=asset.url;
+    slot.replaceWith(img);
+  }
+}
+function retryBeanAsset(bean,asset){
+  if(asset.attempt>=BEAN_ATTEMPTS){asset.status="failed";asset.failedAt=Date.now();return}
+  asset.status="waiting";
+  asset.timer=setTimeout(()=>{
+    if(asset.status!=="waiting")return;
+    asset.status="idle";queueBeanArt(bean,asset.priority);
+  },asset.attempt===1?650:1800);
+}
+function pumpBeanArt(){
+  if(document.hidden)return;
+  beanQueue.sort((x,z)=>beanState(z).priority-beanState(x).priority);
+  while(beanLoads<BEAN_LIMIT&&beanQueue.length){
+    const bean=beanQueue.shift(),asset=beanState(bean);
+    if(asset.status!=="queued")continue;
+    asset.status="loading";asset.attempt++;beanLoads++;
+    const img=new Image();
+    // Only use a cache-busting retry after a genuine failure; successful URLs stay reusable.
+    const url=n[bean].u+(asset.attempt===3?"?beans-retry=1":"");
+    let done=false,timer;
+    const finish=ok=>{
+      if(done)return;
+      done=true;clearTimeout(timer);img.onload=img.onerror=null;beanLoads--;
+      if(ok&&img.naturalWidth>0){
+        asset.status="ready";asset.image=img;asset.url=url;
+        fillBeanSlots(bean,asset);
+      }else{
+        img.removeAttribute("src");asset.image=null;retryBeanAsset(bean,asset);
+      }
+      beanPumpSoon();
+    };
+    img.decoding="async";img.onload=()=>finish(true);img.onerror=()=>finish(false);
+    timer=setTimeout(()=>finish(false),BEAN_TIMEOUT);
+    img.src=url;
+  }
+}
+function retryBeanImage(img){
+  if(!img.isConnected||!n[img.alt])return;
+  const bean=img.alt,asset=beanState(bean);
+  const slot=document.createElement("span");
+  slot.className="bean-image-fallback "+img.className;
+  slot.dataset.beanSlot=bean;slot.dataset.beanClass=img.className;
+  slot.setAttribute("role","img");slot.setAttribute("aria-label",bean);slot.textContent=bean;
+  img.replaceWith(slot);
+  if(asset.status==="ready"){
+    // A displayed image may still fail if the browser evicts a cached resource.
+    if(img.getAttribute("src")!==asset.url){fillBeanSlots(bean,asset);return}
+    asset.image=null;retryBeanAsset(bean,asset);
+  }else queueBeanArt(bean,2);
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)beanPumpSoon()});
+window.addEventListener("online",()=>{
+  for(const [bean,asset] of beanAssets)if(asset.status==="failed"||asset.status==="waiting"){
+    clearTimeout(asset.timer);asset.status="idle";asset.attempt=0;queueBeanArt(bean,2);
+  }
+});
+let L=0;const pickTradeCard=e=>{L=e,$()},$=()=>{let t=f[L];e("tradePreview").innerHTML=t?M(t)+"<div>Your offer</div>":"",[...e("tradeCards").children].forEach((e,t)=>e.classList.toggle("sel",t===L))},openTradePanel=()=>{b||p||handDealPending||"You"!==v||g||!f.length||(L=0,e("tradeCards").innerHTML=f.map((e,t)=>`<div class="card" onclick="pickTradeCard(${t})">${M(e)}</div>`).join(""),e("tradeOverlay").hidden=!1,$())},closeTradePanel=()=>e("tradeOverlay").hidden=!0,makeTrade=()=>{if(mpActive){mpAction({type:"trade",target:e("tradeOpponent").value,index:L});closeTradePanel();return}if(b||p||"You"!==v||g||e("tradeOverlay").hidden)return;let n=e("tradeOpponent").value,a=soloOpponents().find(x=>x.id===n)?.player,l=soloOpponents().find(x=>x.id===n)?.name,i=L,d=f[i];if(!a||!Number.isInteger(i)||!d)return void closeTradePanel();let c=h.filter(e=>e.b).map(e=>e.b),s=a.hand.map((e,t)=>({b:e,i:t})).filter(e=>c.includes(e.b)&&e.b!==d);if(!s.length)return closeTradePanel(),void O(l+" has no different matching bean to return. You may try another trade.");if(!(a.fields.some(e=>e.b===d)||a.hand.filter(e=>e===d).length>=2||Math.random()<.95))return closeTradePanel(),void O(l+" declined your trade. You may try again.");s.sort((e,t)=>h.find(e=>e.b===t.b).c-h.find(t=>t.b===e.b).c);let u=s[0];f[i]=u.b,a.hand[u.i]=d,g=!0,t.trade(),closeTradePanel(),Y(),k(),O("Trade accepted! You gave "+d+" and received "+u.b+". Plant a bean to continue.")},D=()=>{e("computerTradeOverlay").hidden=!0,m=null},N=(t,n,a,l,i)=>{m={o:t,w:n,of:a,cb:i,ver:y},e("computerTradeMessage").textContent=l+" offers "+a+" in exchange for your "+n+".",e("computerTradeRow").innerHTML=`<div class="trade-card">${M(a)}<div>Their offer</div></div><div style="font-size:25px;color:#f2d18c">⇄</div><div class="trade-card">${M(n)}<div>Your bean</div></div>`,e("computerTradeOverlay").hidden=!1;saveSolo()},acceptComputerTrade=()=>{if(mpActive){mpAction({type:"accept"});return}if(!m)return;let e=m;if(D(),e.ver!==y||b)return;let n=f.indexOf(e.w),a=e.o.hand.indexOf(e.of);n<0||a<0?e.cb(!1):(f[n]=e.of,e.o.hand[a]=e.w,e.o.traded=!0,t.trade(),Y(),e.cb(!0))},declineComputerTrade=()=>{if(mpActive){mpAction({type:"decline"});return}if(!m)return;let e=m;D(),e.ver!==y||b||e.cb(!1)},H=e=>{for(let t of e.fields)if(t.b&&e.hand.includes(t.b))return t.b;let t={};return e.hand.forEach(e=>t[e]=(t[e]||0)+1),e.hand.slice().sort((e,n)=>t[n]-t[e])[0]},G=(e,n)=>{let a=e.fields[n];if(!a.b)return;let l=T(a.b,a.c);e.coins+=l,l>0&&t.harvest();for(let e=0;e<a.c;e++)s.push(a.b);a.b=null,a.c=0},I=(e,n,a)=>{if(!n||b)return;let l=e.hand.indexOf(n);if(l<0)return;let i=e.fields.find(e=>e.b===n)||e.fields.find(e=>!e.b);if(!i){let t=e.fields[0].c<=e.fields[1].c?0:1;if(G(e,t),F(e,a),P())return;i=e.fields[t]}e.hand.splice(l,1),i.b||(i.b=n),i.c++,t.plant();let next=e.hand[0],second=next&&(e.fields.find(f=>f.b===next)||e.fields.find(f=>!f.b));if(second){e.hand.shift();second.b=next;second.c++;t.plant()}while(e.hand.length<5){let r=botDraw(e);if(!r)break;e.hand.push(r)}F(e,a)},U=(e,t,n,a)=>{if(b||P())return void a();if(!e.hand.length){let t=botDraw(e);t&&e.hand.push(t)}if(!e.hand.length)return void a();let l=e.hand[0];if(e.fields.some(e=>e.b===l||!e.b))return I(e,l,t),void a();if(!e.traded){let i=e.fields.map(e=>e.b).find(e=>e&&e!==l&&f.includes(e));if(i)return void N(e,i,l,n,i=>{b||(i?U(e,t,n,a):(I(e,l,t),a()))})}I(e,l,t),a()},W=(e,t,n)=>setTimeout(()=>{n!==y||b||e()},t),j=(resumeAt=0)=>{if(b)return;let version=y;const opponents=soloOpponents();p=!0;closeTradePanel();const next=index=>{if(version!==y||P())return;soloIndex=index;queueMicrotask(saveSolo);if(index>=opponents.length){W(()=>{let drawn=[];while(f.length<5){let bean=S();if(!bean)break;f.push(bean);drawn.push(bean)}if(drawn.length)t.draw();g=!1;planted=0;v="You";p=!1;Y(drawn.length?"draw":"none",drawn.length);k();O(drawn.length?d+", you drew "+drawn.join(" and ")+".":d+", your turn!")},600,version);return}const opp=opponents[index];v=opp.name;opp.player.traded=!1;k();O(opp.name+" is tending their garden...");W(()=>U(opp.player,opp.id,opp.name,()=>next(index+1)),550,version)};next(resumeAt)},plantBean=()=>{if(b||p||handDealPending||"You"!==v||!f.length||planted>=2||plantRequest)return;let bean=f[0],field=h.find(t=>t.b===bean)||h.find(e=>!e.b);if(!field){showPlantHint(bean);return}clearPlantHint();if(mpActive){requestOnlinePlant();return}const flight=capturePlantFlight(),fieldIndex=h.indexOf(field),wasEmpty=!field.b;field.b=bean;field.c++;f.shift();planted++;t.plant();Y();k();playPlantFlight(flight,fieldIndex,wasEmpty);O(d+" planted a "+bean+". "+(planted===1?"Plant a second bean, trade, or end your turn.":"Two beans planted. Your turn is over."));if(planted===2)j()},endTurn=()=>{if(mpActive){mpAction({type:"end"});return}if(!b&&!p&&!handDealPending&&v==="You"&&planted>=1)j()},harvestField=e=>{if(mpActive){clearPlantHint();mpAction({type:"harvest",index:e});return}if(b||p||handDealPending||"You"!==v)return;let n=h[e];if(!n||!n.b||n.c<1)return;let a=n.b,l=n.c,i=T(a,l);u+=i,i>0&&t.harvest();for(let e=0;e<l;e++)s.push(a);n.b=null,n.c=0,clearPlantHint(),R(),refreshPlantLabel(),P()||O(1===l?"You cleared a single "+a+". No coins earned.":"You harvested "+l+" "+a+" cards and earned "+i+" coins!")};let mpPeer=null,mpConn=null,mpGuests=new Map(),mpSeatIds=[],mpReady=false,mpMode="",mpActive=false,mpState=null,mpView=null,mpCode="",mpTimer=null,mpLibrary=null,mpGeneration=0,mpLost=false,mpRoomSize=3,mpSelectedCount=3;
+const mpUpdateCount=()=>{const count=mpMode?mpRoomSize:mpSelectedCount;e("mpChoose3").setAttribute("aria-pressed",String(count===3));e("mpChoose5").setAttribute("aria-pressed",String(count===5));e("mpChoose3").disabled=e("mpChoose5").disabled=!!mpMode;e("mpCapacity").textContent="Play with up to "+(count===3?"two":"four")+" friends."};
+const mpSelectCount=count=>{if(mpMode||mpActive||![3,5].includes(count))return;mpSelectedCount=count;mpUpdateCount()};
+const mpStatus=msg=>e("mpStatus").textContent=msg;
+const mpSend=(data,conn=mpConn)=>{if(conn&&conn.open)try{conn.send(data)}catch(err){mpFail("Connection lost. Leave the room and try again.")}};
+const mpBroadcast=data=>{for(const entry of mpGuests.values())mpSend(data,entry.conn)};
+const mpLobbyUpdate=()=>{const names=[d,...[...mpGuests.values()].filter(x=>x.name).map(x=>x.name)];const text=names.length+"/"+mpRoomSize+" human players\n"+names.join(" • ")+"\n"+(mpRoomSize-names.length)+" AI seats";e("mpLobby").hidden=false;e("mpLobby").textContent=text;e("mpStart").hidden=!mpReady||mpMode!=="host"||mpActive;e("mpStart").disabled=names.length<2;mpBroadcast({type:"lobby",names,count:mpRoomSize});mpStatus("Room ready. Share the code; the host starts the game.")};
+const mpLoad=()=>{
+  if(window.Peer)return Promise.resolve();
+  if(!mpLibrary)mpLibrary=new Promise((resolve,reject)=>{
+    const script=document.createElement("script");let complete=false,timer;
+    const finish=ok=>{
+      if(complete)return;complete=true;clearTimeout(timer);script.onload=script.onerror=null;
+      if(ok&&window.Peer)resolve();else{script.remove();reject(Error("Multiplayer library unavailable"))}
+    };
+    script.async=true;script.src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js";
+    script.onload=()=>finish(true);script.onerror=()=>finish(false);
+    timer=setTimeout(()=>finish(false),12000);
+    document.head.appendChild(script);
+  }).catch(err=>{mpLibrary=null;throw err});
+  return mpLibrary;
+};
+const mpName=name=>typeof name==="string"?name.trim().slice(0,20):"";
+const mpResetUI=()=>{e("mpCode").value="";e("mpCreate").disabled=false;e("mpJoin").disabled=false;e("mpLeave").hidden=true;e("mpCopy").hidden=true;e("mpStart").hidden=true;e("mpLobby").hidden=true;mpUpdateCount()};
+const mpStop=()=>{clearPlantRequest();clearPlantHint();clearPlantFlights();mpGeneration++;clearTimeout(mpTimer);const conn=mpConn,peer=mpPeer,guests=[...mpGuests.values()];mpGuests.clear();mpSeatIds=[];mpReady=false;mpConn=null;mpPeer=null;mpMode="";mpActive=false;mpLost=false;mpState=null;mpView=null;mpCode="";try{conn&&conn.close();guests.forEach(x=>x.conn.close());peer&&peer.destroy()}catch(err){}mpResetUI()};
+const mpLeave=()=>{const was=mpActive;mpStop();e("multiplayerOverlay").hidden=true;if(was)startNewGame()};
+const mpFail=msg=>{clearPlantRequest();clearPlantHint();if(mpActive){if(mpLost)return;mpLost=true;if(mpMode==="host")mpBroadcast({type:"abort",message:msg});e("computerTradeOverlay").hidden=true;e("tradeOverlay").hidden=true;e("plantButton").disabled=e("tradeButton").disabled=e("endTurnButton").disabled=e("harvest0").disabled=e("harvest1").disabled=true;mpStatus(msg);e("multiplayerOverlay").hidden=false;e("mpLeave").hidden=false;return}mpStop();mpStatus(msg)};
+const mpCopy=()=>{if(!mpCode)return;e("mpCode").value=mpCode;e("mpCode").select();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(mpCode).then(()=>mpStatus("Room code copied! Send it to your friend.")).catch(()=>mpStatus("Select and copy the room code."));else mpStatus("Select and copy the room code.")};
+const mpOpen=async host=>{if(mpMode||mpActive)return;const code=host?Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x%32]).join(""):e("mpCode").value.trim().toUpperCase();if(!/^[A-Z2-9]{12}$/.test(code)){mpStatus("Enter the 12-character room code.");return}const version=++mpGeneration;mpRoomSize=mpSelectedCount;mpMode=host?"host":"guest";mpUpdateCount();mpCode=code;e("mpCreate").disabled=e("mpJoin").disabled=true;e("mpLeave").hidden=false;mpStatus("Connecting…");try{await mpLoad();if(version!==mpGeneration)return;const options={secure:true};const peer=host?new Peer("jemonel-beans-"+code,options):new Peer(options);mpPeer=peer;mpTimer=setTimeout(()=>{if(version===mpGeneration&&!mpActive)mpFail("Connection timed out. Try again or change networks.")},30000);peer.on("error",err=>{if(version===mpGeneration)mpFail("Could not connect: "+(err.type||"network error"))});peer.on("disconnected",()=>{if(version===mpGeneration&&!mpActive)mpFail("Room service disconnected. Try again.")});peer.on("open",()=>{if(version!==mpGeneration)return;if(host){clearTimeout(mpTimer);e("mpCode").value=code;e("mpCopy").hidden=false;mpReady=true;mpLobbyUpdate()}else mpWire(peer.connect("jemonel-beans-"+code,{serialization:"json",reliable:true}),version)});peer.on("connection",conn=>{if(version!==mpGeneration||!host||mpActive||mpGuests.size>=mpRoomSize-1||mpGuests.has(conn.peer)){conn.on("open",()=>{mpSend({type:"reject",message:mpActive?"Game already started.":"Room is full."},conn);setTimeout(()=>conn.close(),500)});return}mpWireHost(conn,version)})}catch(err){if(version===mpGeneration)mpFail("Multiplayer could not load. Check your internet connection.")}};
+const mpWireHost=(conn,version)=>{const entry={conn,name:"",seat:-1};mpGuests.set(conn.peer,entry);const timeout=setTimeout(()=>{if(version===mpGeneration&&!entry.name){mpGuests.delete(conn.peer);conn.close();mpLobbyUpdate()}},30000);conn.on("open",()=>{if(version===mpGeneration)mpSend({type:"hello",name:d,protocol:6},conn)});conn.on("data",data=>{if(version!==mpGeneration||mpGuests.get(conn.peer)!==entry||!data||typeof data!=="object")return;if(data.type==="hello"&&!mpActive&&!entry.name){const name=mpName(data.name);if(data.protocol!==6||!name){mpSend({type:"reject",message:"Your friend needs the same Beans version."},conn);setTimeout(()=>conn.close(),500);return}entry.name=name;clearTimeout(timeout);mpLobbyUpdate()}else if(data.type==="action"&&mpActive&&!mpLost&&entry.seat>0)mpApply(entry.seat,data.action,data.revision)});const gone=()=>{clearTimeout(timeout);if(version!==mpGeneration||mpGuests.get(conn.peer)!==entry)return;mpGuests.delete(conn.peer);if(mpActive)mpFail(entry.name+" disconnected. Leave the room to start again.");else mpLobbyUpdate()};conn.on("close",gone);conn.on("error",gone)};
+const mpWire=(conn,version)=>{mpConn=conn;clearTimeout(mpTimer);mpTimer=setTimeout(()=>{if(version===mpGeneration&&!mpReady&&!mpActive)mpFail("Friend connection timed out. Try again.")},30000);conn.on("open",()=>{if(version===mpGeneration)mpSend({type:"hello",name:d,protocol:6})});conn.on("data",data=>{if(version!==mpGeneration||!data||typeof data!=="object")return;if(data.type==="reject"||data.type==="abort"){mpFail(data.message||"Room closed.");return}if(data.type==="hello"&&data.protocol!==6){mpFail("Your friend needs the same Beans version.");return}if(data.type==="lobby"&&Array.isArray(data.names)&&!mpActive&&(data.count===3||data.count===5)){clearTimeout(mpTimer);mpReady=true;mpRoomSize=data.count;mpUpdateCount();e("mpLobby").hidden=false;e("mpLobby").textContent=data.names.length+"/"+mpRoomSize+" human players\n"+data.names.join(" • ")+"\n"+(mpRoomSize-data.names.length)+" AI seats";mpStatus("Waiting for the host to start the game.")}if(data.type==="state"&&mpMode==="guest"&&!mpLost){clearTimeout(mpTimer);if(!mpActive){mpActive=true;clearPlantFlights();y++;t.shuffle();e("multiplayerOverlay").hidden=true}mpView=data.view;mpRender()}});conn.on("close",()=>{if(version===mpGeneration)mpFail("Host disconnected. Leave the room to return to solo.")});conn.on("error",()=>{if(version===mpGeneration)mpFail("Connection interrupted. Leave the room and try again.")})};
+const mpBegin=()=>{if(mpMode!=="host"||!mpReady||mpActive)return;const guests=[...mpGuests.values()].filter(x=>x.name&&x.conn.open);if(!guests.length)return;for(const [id,entry] of mpGuests){if(!guests.includes(entry)){mpGuests.delete(id);mpSend({type:"reject",message:"Game already started. Join the next room."},entry.conn);entry.conn.close()}}mpActive=true;clearPlantFlights();y++;let deck=B();for(let j=deck.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[deck[j],deck[k]]=[deck[k],deck[j]]}let players=[{...E(),name:d,human:true}];guests.forEach((entry,i)=>{entry.seat=i+1;players.push({...E(),name:entry.name,human:true})});const bots=seatKeys.slice(guests.length,mpRoomSize-1);bots.forEach(name=>players.push({...E(),name,human:false}));mpState={players,deck,discard:[],turn:0,traded:false,planted:0,winner:null,revision:0,offer:null,message:"Online game started!"};for(let j=0;j<5;j++)players.forEach(player=>player.hand.push(deck.pop()));e("mpStart").hidden=true;e("multiplayerOverlay").hidden=true;t.shuffle();mpPublish()};
+const mpDraw=player=>{const st=mpState;if(!st.deck.length&&st.discard.length){st.deck=st.discard.splice(0);for(let j=st.deck.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[st.deck[j],st.deck[k]]=[st.deck[k],st.deck[j]]}}if(st.deck.length){let idx=st.deck.length-1;if(!player.human)idx=botDrawIndex(st.deck,player.fields,true);else if(Math.random()<i){const matches=player.fields.filter(field=>field.b).sort((a,b)=>b.c-a.c);for(const field of matches){const found=st.deck.indexOf(field.b);if(found>=0){idx=found;break}}}player.hand.push(st.deck.splice(idx,1)[0])}};
+const mpHarvest=(player,index)=>{const field=player.fields[index];if(!field||!field.b)return false;const coins=T(field.b,field.c);player.coins+=coins;for(let j=0;j<field.c;j++)mpState.discard.push(field.b);field.b=null;field.c=0;mpState.message=player.name+" harvested "+coins+" coins.";if(coins>0)t.harvest();mpWin(player);return true};
+const mpWin=player=>{if(player.coins>=l){mpState.winner=player.name;mpState.message=player.name+" wins!"}};
+const mpBot=()=>{const st=mpState,bot=st.players[st.turn];if(!bot.hand.length)mpDraw(bot);const bean=bot.hand[0];if(bean){let field=bot.fields.find(f=>f.b===bean)||bot.fields.find(f=>!f.b);if(!field){const idx=bot.fields[0].c<=bot.fields[1].c?0:1;mpHarvest(bot,idx);field=bot.fields[idx]}if(!st.winner){bot.hand.splice(bot.hand.indexOf(bean),1);field.b=bean;field.c++;const next=bot.hand[0],second=next&&(bot.fields.find(f=>f.b===next)||bot.fields.find(f=>!f.b));if(second){bot.hand.shift();second.b=next;second.c++}while(bot.hand.length<5){const count=bot.hand.length;mpDraw(bot);if(bot.hand.length===count)break}st.message=bot.name+" planted "+bean+(second?" and "+next:"")+"."}}st.turn=st.winner||st.turn>=st.players.length-1?0:st.turn+1;st.traded=false;st.planted=0;mpPublish();if(!st.players[st.turn].human&&!st.winner)mpScheduleBot()};
+const mpScheduleBot=()=>{const current=mpState;setTimeout(()=>{if(mpActive&&!mpLost&&mpState===current&&!current.players[current.turn].human&&!current.winner)mpBot()},550)};const mpPublic=(idx)=>{const st=mpState;return {players:st.players.map((p,j)=>({name:p.name,human:p.human,coins:p.coins,fields:p.fields,hand:j===idx?p.hand:undefined})),turn:st.turn,winner:st.winner,revision:st.revision,traded:st.traded,planted:st.planted,offer:st.offer,message:st.message,self:idx,drawCount:st.lastDraw?.idx===idx&&st.lastDraw.revision===st.revision?st.lastDraw.count:0,plantFlight:st.lastPlant?.idx===idx&&st.lastPlant.revision===st.revision?{field:st.lastPlant.field,wasEmpty:st.lastPlant.wasEmpty}:null}};
+const mpPublish=()=>{mpState.revision++;mpView=mpPublic(0);mpRender();for(const entry of mpGuests.values())if(entry.seat>0)mpSend({type:"state",view:mpPublic(entry.seat)},entry.conn)};
+const mpRender=()=>{const st=mpView;if(!st||!Array.isArray(st.players)||![3,5].includes(st.players.length))return;const me=st.players[st.self],others=st.players.map((player,index)=>({player,index})).filter(x=>x.index!==st.self);if(!me||!Array.isArray(me.hand))return;if(plantRequest&&st.revision>plantRequest.revision)clearPlantRequest();const plantVisual=st.plantFlight,flight=plantVisual?capturePlantFlight():null;f=me.hand.slice();h=me.fields;u=me.coins;r=others[0].player;o=others[1].player;p=st.turn!==st.self||!!st.offer;b=!!st.winner;v=p?st.players[st.turn].name:"You";g=st.traded;planted=st.planted;const fresh=mpDealVersion!==y;mpDealVersion=y;if(fresh){warmBeanArt(f);prepareOpeningDeal();scheduleOpeningDeal()}else Y(st.drawCount>0?"draw":"none",st.drawCount||0);applySeatLayout(st.players.length,others.map(x=>x.player.name));others.forEach(({player},i)=>F(player,seatKeys[i].toLowerCase()));e("opponentsTitle").textContent="ONLINE OPPONENTS";e("mpTradeNote").hidden=false;k();if(plantVisual)playPlantFlight(flight,plantVisual.field,plantVisual.wasEmpty);e("turnBanner").textContent=st.winner?"🏆 GAME OVER":st.turn===st.self?"✦ YOUR TURN ✦":"✦ "+st.players[st.turn].name.toUpperCase()+"'S TURN ✦";O(st.message);if(st.offer&&st.offer.to===st.self){const offer=st.offer;e("computerTradeMessage").textContent=st.players[offer.from].name+" offers "+offer.give+" for "+offer.take+".";e("computerTradeRow").innerHTML='<div class="trade-card">'+M(offer.give)+'<div>Their offer</div></div><div>⇄</div><div class="trade-card">'+M(offer.take)+'<div>Your bean</div></div>';e("computerTradeOverlay").hidden=false}else e("computerTradeOverlay").hidden=true;if(st.winner){e("victoryMessage").textContent=st.winner+" reached 30 coins and won Beans!";e("victoryOverlay").hidden=false}};
+const mpAction=action=>{if(!mpActive||!mpView||mpLost||(handDealPending&&["plant","trade","end","harvest"].includes(action.type)))return;if(mpMode==="host")mpApply(0,action,mpView.revision);else mpSend({type:"action",action,revision:mpView.revision})};
+const mpApply=(idx,action,revision)=>{const st=mpState;if(!st||!action||revision!==st.revision||st.winner)return;const player=st.players[idx];if(st.offer){const offer=st.offer;if(offer.to!==idx||!["accept","decline"].includes(action.type))return;if(action.type==="accept"){const from=st.players[offer.from],give=from.hand.indexOf(offer.give),take=player.hand.indexOf(offer.take);if(give>=0&&take>=0){from.hand[give]=offer.take;player.hand[take]=offer.give;st.traded=true;st.message="Trade accepted!"}}else st.message="Trade declined.";st.offer=null;mpPublish();return}if(st.turn!==idx)return;if(action.type==="harvest"){if(Number.isInteger(action.index)&&mpHarvest(player,action.index))mpPublish();return}if(action.type==="plant"){if(st.planted>=2)return;const bean=player.hand[0],field=player.fields.find(f=>f.b===bean)||player.fields.find(f=>!f.b);if(!bean||!field){st.message="Harvest a field before planting.";mpPublish();return}st.lastPlant={idx,field:player.fields.indexOf(field),wasEmpty:!field.b,revision:st.revision+1};field.b=bean;field.c++;player.hand.shift();st.planted++;st.message=player.name+" planted "+bean+". "+(st.planted===1?"Plant a second bean, trade, or end your turn.":"Two beans planted. Your turn is over.");t.plant();if(st.planted===1){mpPublish();return}}if((action.type==="end"&&st.planted>=1)||(action.type==="plant"&&st.planted===2)){const beforeDraw=player.hand.length;while(player.hand.length<5){const count=player.hand.length;mpDraw(player);if(player.hand.length===count)break}st.lastDraw={idx,count:player.hand.length-beforeDraw,revision:st.revision+1};st.turn=(idx+1)%st.players.length;st.traded=false;st.planted=0;st.message=st.players[st.turn].name+" is taking their turn.";mpPublish();if(!st.players[st.turn].human)mpScheduleBot();return}if(action.type==="trade"&&!st.traded){const order=st.players.map((_,i)=>i).filter(i=>i!==idx),target=order[["alex","jamie","robin","morgan"].indexOf(action.target)],opponent=st.players[target],give=player.hand[action.index];if(!opponent||!give||!Number.isInteger(action.index))return;const eligible=opponent.hand.filter(bean=>bean!==give&&player.fields.some(field=>field.b===bean));if(!eligible.length){st.message="No matching bean to trade.";mpPublish();return}const take=eligible[0];if(!opponent.human){if(!(opponent.fields.some(f=>f.b===give)||opponent.hand.filter(b=>b===give).length>=2||Math.random()<.95)){st.message=opponent.name+" declined.";mpPublish();return}player.hand[action.index]=take;opponent.hand[opponent.hand.indexOf(take)]=give;st.traded=true;st.message="Trade accepted!";t.trade()}else{st.offer={from:idx,to:target,give,take};st.message="Waiting for "+opponent.name+" to respond."}mpPublish()}};
+
+const fitNameViewport=()=>{const vv=window.visualViewport,overlay=e("nameOverlay");overlay.style.setProperty("--name-viewport-height",(vv?vv.height:window.innerHeight)+"px");overlay.style.setProperty("--name-viewport-top",(vv?vv.offsetTop:0)+"px")};fitNameViewport();window.addEventListener("resize",fitNameViewport);if(window.visualViewport){window.visualViewport.addEventListener("resize",fitNameViewport);window.visualViewport.addEventListener("scroll",fitNameViewport)}
+e("playerNameInput").addEventListener("input",()=>{e("startGameButton").disabled=!e("playerNameInput").value.trim()}),e("playerNameInput").addEventListener("keydown",e=>{"Enter"===e.key&&submitPlayerName()});
+/* Reliable touch activation and clear planting feedback. */
+let plantRequest=null,plantHintTimer=null;
+const canPlantFirst=()=>!!f[0]&&h.some(field=>!field.b||field.b===f[0]);
+const refreshPlantLabel=()=>{
+  const button=e("plantButton"),ownTurn=!b&&!p&&!handDealPending&&v==="You"&&!!f.length&&planted<2;
+  const blocked=ownTurn&&!canPlantFirst();
+  button.classList.toggle("plant-needs-harvest",blocked);
+  button.textContent=plantRequest?"🌱 PLANTING...":blocked?"🌱 HARVEST FIRST":planted===1?"🌱 PLANT SECOND":planted>=2?"🌱 PLANTED 2":"🌱 PLANT BEAN";
+  button.disabled=!ownTurn||!!plantRequest;
+};
+const clearPlantHint=()=>{
+  clearTimeout(plantHintTimer);
+  e("status").classList.remove("plant-blocked");
+  for(let j=0;j<2;j++)e("harvest"+j).classList.remove("harvest-hint");
+};
+const showPlantHint=bean=>{
+  clearPlantHint();
+  O("Harvest either field first to make room for your "+bean+".");
+  e("status").classList.add("plant-blocked");
+  for(let j=0;j<2;j++)if(!e("harvest"+j).disabled)e("harvest"+j).classList.add("harvest-hint");
+  refreshPlantLabel();
+  plantHintTimer=setTimeout(clearPlantHint,2000);
+};
+const clearPlantRequest=()=>{
+  if(plantRequest)clearTimeout(plantRequest.timer);
+  plantRequest=null;
+};
+const requestOnlinePlant=()=>{
+  if(plantRequest||mpLost||!mpView)return;
+  if(mpMode!=="guest"){mpAction({type:"plant"});return}
+  const pending={revision:mpView.revision,timer:null};
+  plantRequest=pending;
+  refreshPlantLabel();
+  O("Planting your bean...");
+  pending.timer=setTimeout(()=>{
+    if(plantRequest!==pending)return;
+    clearPlantRequest();
+    if(mpActive&&!mpLost){refreshPlantLabel();O("The planting request is taking too long. Tap Plant to try again.")}
+  },2200);
+  mpAction({type:"plant"});
+};
+(()=>{
+  // Use a single touch path for the garden controls and trade dialog buttons.
+  // Native clicks remain available for mouse, keyboard and assistive technology.
+  const callbacks={
+    plantButton:plantBean,harvest0:()=>harvestField(0),harvest1:()=>harvestField(1),
+    tradeButton:openTradePanel,endTurnButton:endTurn,
+    makeTrade,closeTradePanel,acceptComputerTrade,declineComputerTrade
+  };
+  let press=null,ghost=null;
+  const control=target=>target?.closest?.("button[data-fast-tap]");
+  const available=button=>button&&!button.disabled&&!button.closest("[hidden]")&&button.getClientRects().length>0;
+  const reset=()=>{
+    if(press)press.button.classList.remove("tap-pressed");
+    press=null;
+  };
+  const activate=button=>{
+    if(!available(button))return;
+    const action=callbacks[button.dataset.tapAction||button.id];
+    if(action){t.click();action()}
+  };
+  const begin=(button,id,x,yPos)=>{
+    reset();ghost=null;
+    if(!available(button))return;
+    press={button,id,x,y:yPos,version:y};
+    button.classList.add("tap-pressed");
+  };
+  const release=(event,id,x,yPos)=>{
+    if(!press||press.id!==id)return;
+    const start=press,button=start.button;
+    reset();
+    // Consume just the synthetic click for this physical touch, even if opening
+    // or closing a trade dialog changes which element lies under the finger.
+    ghost={button,x,y:yPos,until:Date.now()+900};
+    if(event.cancelable)event.preventDefault();
+    if(!available(button)||start.version!==y)return;
+    const rect=button.getBoundingClientRect();
+    if(Math.hypot(x-start.x,yPos-start.y)>30||
+       x<rect.left-10||x>rect.right+10||yPos<rect.top-10||yPos>rect.bottom+10)return;
+    const top=document.elementFromPoint(
+      Math.min(rect.right-1,Math.max(rect.left+1,x)),
+      Math.min(rect.bottom-1,Math.max(rect.top+1,yPos))
+    );
+    if(top&&!button.contains(top))return;
+    activate(button);
+  };
+  if(window.PointerEvent){
+    document.addEventListener("pointerdown",event=>{
+      if(event.isPrimary===false)return;
+      if(event.pointerType==="mouse"){reset();ghost=null;return}
+      const button=control(event.target);
+      begin(button,event.pointerId,event.clientX,event.clientY);
+      if(press)try{button.setPointerCapture(event.pointerId)}catch(_){}
+    },true);
+    document.addEventListener("pointerup",event=>release(event,event.pointerId,event.clientX,event.clientY),{capture:true,passive:false});
+    document.addEventListener("pointercancel",event=>{if(press?.id===event.pointerId)reset()},true);
+  }else{
+    document.addEventListener("touchstart",event=>{
+      if(event.touches.length!==1){reset();return}
+      const touch=event.changedTouches[0];
+      if(touch)begin(control(event.target),touch.identifier,touch.clientX,touch.clientY);
+    },{capture:true,passive:true});
+    document.addEventListener("touchend",event=>{
+      if(!press)return;
+      const touch=Array.from(event.changedTouches).find(item=>item.identifier===press.id);
+      if(touch)release(event,touch.identifier,touch.clientX,touch.clientY);
+    },{capture:true,passive:false});
+    document.addEventListener("touchcancel",reset,true);
+  }
+  document.addEventListener("click",event=>{
+    const button=control(event.target);
+    if(ghost&&Date.now()<ghost.until&&event.detail!==0&&
+       (button===ghost.button||Math.hypot(event.clientX-ghost.x,event.clientY-ghost.y)<=24)){
+      ghost=null;event.preventDefault();event.stopImmediatePropagation();return;
+    }
+    if(button){event.preventDefault();activate(button)}
+  },true);
+  window.addEventListener("blur",()=>{reset();ghost=null});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){reset();ghost=null}});
+})();
+
+let soloIndex=0;
+const soloKey="beans:solo:v1:"+location.pathname;
+function historySave(value){
+ try{
+ history.replaceState({...history.state,[soloKey]:value},"");
+ return history.state[soloKey]===value
+ }catch{return false}
+}
+let lastSaved="";
+function forgetSolo(){
+ lastSaved="";historySave(null);
+ for(const area of ["localStorage","sessionStorage"])try{window[area].removeItem(soloKey)}catch{}
+}
+function saveSolo(){
+ if(mpActive||!openingMenusClosed()||!r)return;
+ if(b){forgetSolo();return}
+ const data=JSON.stringify({r,o,robin,morgan,d,c,s,f,h,u,p,g,planted,playerCount,soloIndex});
+ if(data===lastSaved&&e("turnBanner").textContent.includes(" · "))return;
+ let saved="";
+ for(const area of ["localStorage","sessionStorage"])try{
+ const store=window[area];store.setItem(soloKey,data);
+ if(store.getItem(soloKey)===data&&!saved)saved=area==="localStorage"?"Saved":"Tab save";
+ }catch{}
+ if(historySave(data)&&!saved)saved="Tab save";
+ if(saved)lastSaved=data;
+ e("turnBanner").textContent=e("turnBanner").textContent.replace(/ · (Saved|Tab save)$/,"")+(saved?" · "+saved:"");
+ if(!saved)e("status").textContent="Autosave blocked. Keep this page open.";
+
+}
+function resumeSolo(){
+ let data;
+ for(const area of ["localStorage","sessionStorage"])try{data=window[area].getItem(soloKey);if(data)break}catch{}
+ if(!data)try{data=history.state?.[soloKey]}catch{}
+ if(!data)return;
+ try{
+ const state=JSON.parse(data);
+ if(![3,5].includes(state.playerCount)||!state.d.trim()||!Array.isArray(state.f)||state.h.length!==2)throw Error();
+ ({r,o,robin,morgan,d,c,s,f,h,u,p,g,planted,playerCount,soloIndex}=state);
+ y++;selectPlayerCount(playerCount);applySeatLayout(playerCount);
+ e("playerNameInput").value=d;
+ e("splashScreen").hidden=true;
+ submitPlayerName();
+ warmBeanArt(f);Y();soloOpponents().forEach(x=>F(x.player,x.id));
+ if(p)j(soloIndex);
+ else {k();O(d+", game resumed. "+(planted?"Plant a second bean, trade, or end your turn.":"Your turn!"))}
+ }catch(err){e("saveVersion").textContent="Autosave v2 · Restore failed";e("splashScreen").hidden=false;e("nameOverlay").hidden=false;console.warn(err)}
+}
+window.addEventListener("pagehide",saveSolo);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)saveSolo()});
+resumeSolo();
+</script></body></html>
